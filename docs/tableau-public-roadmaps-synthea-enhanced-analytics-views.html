@@ -1,0 +1,1036 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tableau Public Roadmaps — Synthea Enhanced</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+    padding: 32px 16px 64px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; color: #1f2328; }
+  .subtitle { font-size: 13px; color: #57606a; margin-bottom: 32px; }
+  .subtitle span { font-weight: 600; color: #3b82d4; }
+
+  /* Nav pill strip */
+  .nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 36px; }
+  .nav a {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid #e5e7eb;
+    background: #f7f8fa;
+    font-size: 12px;
+    color: #3b82d4;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav a:hover { background: #e8f0fb; }
+
+  /* View card */
+  .view-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+  .view-header {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 14px 20px;
+  }
+  .view-header .view-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #57606a;
+    margin-bottom: 2px;
+  }
+  .view-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1f2328;
+    margin-bottom: 2px;
+  }
+  .view-header .view-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #e8f0fb;
+    color: #3b82d4;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .view-body { padding: 20px; }
+
+  /* Section inside a card */
+  .section { margin-bottom: 22px; }
+  .section:last-child { margin-bottom: 0; }
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: #57606a;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  /* Field table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #57606a;
+    padding: 5px 8px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+  }
+  td {
+    padding: 5px 8px;
+    border: 1px solid #e5e7eb;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* Code span */
+  code {
+    font-family: "Consolas", "SF Mono", monospace;
+    font-size: 12px;
+    background: #f0f2f5;
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    padding: 1px 4px;
+    color: #7c5cd8;
+  }
+
+  /* Ordered step list */
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin-bottom: 6px; font-size: 13px; }
+  ol.steps li b { color: #1f2328; }
+
+  /* Relationship diagram block */
+  .rel-block {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-family: "Consolas", "SF Mono", monospace;
+    line-height: 1.8;
+    color: #1f2328;
+  }
+  .rel-arrow { color: #3b82d4; font-weight: 700; }
+
+  /* Narrative block */
+  .narrative {
+    background: #fffef5;
+    border-left: 3px solid #f59e0b;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #1f2328;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* Dashboard layout grid */
+  .db-layout {
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  .db-row {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .db-row:last-child { border-bottom: none; }
+  .db-cell {
+    flex: 1;
+    padding: 8px 10px;
+    background: #f7f8fa;
+    border-right: 1px solid #e5e7eb;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    color: #1f2328;
+  }
+  .db-cell:last-child { border-right: none; }
+  .db-cell.full { flex: none; width: 100%; }
+  .db-cell.accent { background: #e8f0fb; color: #3b82d4; }
+  .db-cell.filter-bar { background: #f0f2f5; color: #57606a; font-weight: 400; font-style: italic; font-size: 11px; }
+
+  /* Tooltip block */
+  .tooltip-box {
+    background: #1f2328;
+    color: #e5e7eb;
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+  .tooltip-box .tt-label { color: #93c5fd; font-weight: 700; }
+
+  /* footer */
+  footer {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 12px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Tableau Public Roadmaps</h1>
+  <p class="subtitle">
+    <span>Synthea Enhanced</span> — Marion Health / Grant County Synthetic Population  · 
+    7 Materialized View Dashboards
+  </p>
+
+  <div class="nav">
+    <a href="#mv1">1 · Population Health</a>
+    <a href="#mv2">2 · Clinical Prevalence (SDoH Map)</a>
+    <a href="#mv3">3 · Encounter Utilization</a>
+    <a href="#mv4">4 · Medication Utilization</a>
+    <a href="#mv5">5 · Risk Stratification</a>
+    <a href="#mv6">6 · Payer Mix</a>
+    <a href="#mv7">7 · Claim Financials (Revenue Cycle)</a>
+  </div>
+
+  
+  <div class="view-card" id="mv1">
+    <div class="view-header">
+      <div class="view-num">Dashboard 1</div>
+      <h2>Population Health Summary</h2>
+      <span class="view-tag">Demographics</span>
+      <span class="view-tag">Risk</span>
+      <span class="view-tag">SDoH</span>
+    </div>
+    <div class="view-body">
+
+      <div class="section">
+        <div class="section-title">Datasource</div>
+        <p>Connect directly to the PostgreSQL materialized view <code>mv_population_health_summary</code>. In Tableau: <em>Connect → PostgreSQL</em>, schema <code>public</code>, table/view <code>mv_population_health_summary</code>.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Relationships / Joins</div>
+        <p>No additional joins required — all grouping dimensions and aggregates are pre-computed in the view. The view is self-contained; connect to it as a single logical table.</p>
+        <div class="rel-block">mv_population_health_summary
+  (county, city, gender, race, ethnicity, age_decade,
+   patient_count, deceased_count,
+   avg_sdoh_score, avg_opioid_score,
+   high_sdoh_count, high_opioid_count,
+   avg_poverty_rate, avg_uninsured_rate, avg_unemployment_rate)</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tableau Calculated Fields</div>
+        <table>
+          <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>% Deceased</code></td>
+              <td><code>SUM([Deceased Count]) / SUM([Patient Count])</code></td>
+              <td>Mortality rate per demographic cohort</td>
+            </tr>
+            <tr>
+              <td><code>% High SDoH</code></td>
+              <td><code>SUM([High Sdoh Count]) / SUM([Patient Count])</code></td>
+              <td>Share of cohort with SDoH score ≥ 50</td>
+            </tr>
+            <tr>
+              <td><code>% High Opioid</code></td>
+              <td><code>SUM([High Opioid Count]) / SUM([Patient Count])</code></td>
+              <td>Share of cohort with opioid score ≥ 50</td>
+            </tr>
+            <tr>
+              <td><code>SDoH Risk Band</code></td>
+              <td><code>IF AVG([Avg Sdoh Score]) &gt;= 50 THEN "High" ELSEIF AVG([Avg Sdoh Score]) &gt;= 25 THEN "Medium" ELSE "Low" END</code></td>
+              <td>Color-coded risk tier for each row</td>
+            </tr>
+            <tr>
+              <td><code>Age Decade Label</code></td>
+              <td><code>STR([Age Decade]) + "s"</code></td>
+              <td>Human-readable axis label (e.g. "40s")</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Worksheet Assembly Steps</div>
+        <ol class="steps">
+          <li><b>Sheet 1 — Cohort Pyramid:</b> Rows = <code>Age Decade Label</code>, Cols = dual axis (<code>SUM(Patient Count)</code> split by <code>Gender</code>). Bar chart, mirrored. Color = Gender.</li>
+          <li><b>Sheet 2 — SDoH Score by County:</b> Cols = <code>County</code>, Rows = <code>AVG(Avg Sdoh Score)</code>. Bar chart. Color = <code>SDoH Risk Band</code> (Low → green, Medium → amber, High → red).</li>
+          <li><b>Sheet 3 — Race / Ethnicity Breakdown:</b> Cols = <code>Race</code>, Rows = <code>SUM(Patient Count)</code>. Stacked bar, segmented by <code>Ethnicity</code>. Sort descending.</li>
+          <li><b>Sheet 4 — High-Risk KPI Cards:</b> Three text sheets: total patients, <code>% High SDoH</code> (formatted as %), <code>% High Opioid</code> (formatted as %). Bold large font, colored per threshold.</li>
+          <li><b>Sheet 5 — Poverty / Uninsured Scatter:</b> Cols = <code>AVG(Avg Poverty Rate)</code>, Rows = <code>AVG(Avg Uninsured Rate)</code>. Detail = <code>County</code>. Size = <code>SUM(Patient Count)</code>. Color = <code>SDoH Risk Band</code>.</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tooltip Template (Sheets 2 &amp; 5)</div>
+        <div class="tooltip-box"><span class="tt-label">County:</span> &lt;County&gt;
+<span class="tt-label">Patients:</span> &lt;SUM(Patient Count)&gt;
+<span class="tt-label">Avg SDoH Score:</span> &lt;AVG(Avg Sdoh Score)&gt;
+<span class="tt-label">Poverty Rate:</span> &lt;AVG(Avg Poverty Rate)&gt; (block-group avg)
+<span class="tt-label">Uninsured Rate:</span> &lt;AVG(Avg Uninsured Rate)&gt;
+<span class="tt-label">High-SDoH Patients:</span> &lt;SUM(High Sdoh Count)&gt; (&lt;% High SDoH&gt;)</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Narrative</div>
+        <div class="narrative">This dashboard gives program planners a cohort-level view of the 1,184 simulated Grant County / Marion Health patients. The age pyramid reveals service-demand age bands; the SDoH bar chart highlights which county or city sub-populations carry the heaviest social-risk burden. The poverty–uninsured scatter surfaces communities where coverage gaps coincide with economic distress — a priority signal for Medicaid outreach.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Dashboard Assembly</div>
+        <div class="db-layout">
+          <div class="db-row">
+            <div class="db-cell filter-bar full">FILTERS: County · City · Gender · Race · Age Decade (Quick Filters, horizontal pill bar)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell accent" style="flex:1">KPI: Total Patients</div>
+            <div class="db-cell accent" style="flex:1">KPI: % High SDoH</div>
+            <div class="db-cell accent" style="flex:1">KPI: % High Opioid</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1.2">Cohort Pyramid<br />(Age × Gender)</div>
+            <div class="db-cell" style="flex:1.8">SDoH Score by County / City (Bar)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1.5">Race / Ethnicity Breakdown</div>
+            <div class="db-cell" style="flex:1.5">Poverty vs Uninsured Scatter</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#57606a;margin-top:8px">Size: 1200 × 900 px, tiled layout. Apply "County" filter action: clicking any bar on Sheet 2 filters all other sheets.</p>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="view-card" id="mv2">
+    <div class="view-header">
+      <div class="view-num">Dashboard 2</div>
+      <h2>Clinical Prevalence by Block Group (SDoH Map)</h2>
+      <span class="view-tag">Geospatial</span>
+      <span class="view-tag">Chronic Disease</span>
+      <span class="view-tag">SDoH</span>
+    </div>
+    <div class="view-body">
+
+      <div class="section">
+        <div class="section-title">Datasource</div>
+        <p>Primary: <code>mv_clinical_prevalence_by_bg</code> — one row per census block group.<br />
+        Spatial layer: A GeoJSON or Shapefile export of Indiana block-group polygons (from <code>geography_blockgroup</code>, joined on <code>geoid</code>). Load the spatial file as a second data source in Tableau and create a relationship on <code>GEOID</code>.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Relationship</div>
+        <div class="rel-block">mv_clinical_prevalence_by_bg  <span class="rel-arrow">←[geoid]→</span>  BlockGroup Spatial File
+  (geoid = GEOID, relationship type: Inner Join)</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tableau Calculated Fields</div>
+        <table>
+          <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>Diabetes Rate</code></td>
+              <td><code>SUM([Diabetes N]) / SUM([Total Patients])</code></td>
+              <td>Active diabetes prevalence in block group</td>
+            </tr>
+            <tr>
+              <td><code>Hypertension Rate</code></td>
+              <td><code>SUM([Hypertension N]) / SUM([Total Patients])</code></td>
+              <td>Hypertension prevalence</td>
+            </tr>
+            <tr>
+              <td><code>Obesity Rate</code></td>
+              <td><code>SUM([Obesity N]) / SUM([Total Patients])</code></td>
+              <td>Obesity prevalence</td>
+            </tr>
+            <tr>
+              <td><code>Opioid Rate</code></td>
+              <td><code>SUM([Opioid N]) / SUM([Total Patients])</code></td>
+              <td>Ever-opioid-involved patients (not stop-date filtered)</td>
+            </tr>
+            <tr>
+              <td><code>Depression Rate</code></td>
+              <td><code>SUM([Depression N]) / SUM([Total Patients])</code></td>
+              <td>Depression prevalence</td>
+            </tr>
+            <tr>
+              <td><code>Selected Condition Rate</code></td>
+              <td><code>CASE [Condition Param] WHEN "Diabetes" THEN [Diabetes Rate] WHEN "Hypertension" THEN [Hypertension Rate] WHEN "Obesity" THEN [Obesity Rate] WHEN "Opioid" THEN [Opioid Rate] WHEN "Depression" THEN [Depression Rate] END</code></td>
+              <td>Single parameter-driven rate for map color</td>
+            </tr>
+            <tr>
+              <td><code>Condition Param</code> (Parameter)</td>
+              <td>String list: Diabetes, Hypertension, Obesity, Smoking/COPD, Depression, Opioid</td>
+              <td>Dropdown to switch the map measure</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Worksheet Assembly Steps</div>
+        <ol class="steps">
+          <li><b>Sheet 1 — Choropleth Map:</b> Drag <code>Geometry</code> (from spatial file) to the canvas → Filled Map. Color = <code>Selected Condition Rate</code> (sequential palette, 5-step diverging, e.g., white → red). Detail = <code>Geoid</code>, <code>Block Group Name</code>. Add <code>Condition Param</code> parameter control to filter bar.</li>
+          <li><b>Sheet 2 — SDoH Overlay Scatter:</b> Cols = <code>AVG(Avg Poverty Rate)</code>, Rows = <code>AVG(Avg Sdoh Score)</code>. Detail = <code>Geoid</code>. Size = <code>SUM(Total Patients)</code>. Color = <code>Selected Condition Rate</code>.</li>
+          <li><b>Sheet 3 — Top 10 BGs by Condition:</b> Rows = <code>Block Group Name</code> (top 10 by <code>Selected Condition Rate</code>), Cols = rate. Bar chart, sorted descending.</li>
+          <li><b>Sheet 4 — SDoH Component Heatmap:</b> Rows = <code>Block Group Name</code> (filtered to top 20 by SDoH score), Cols = five SDoH indicators. Color = value (low–high continuous). Allows planners to identify which specific barrier drives each BG's score.</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tooltip Template (Choropleth Map)</div>
+        <div class="tooltip-box"><span class="tt-label">Block Group:</span> &lt;Block Group Name&gt; (&lt;Geoid&gt;)
+<span class="tt-label">County:</span> &lt;County&gt;
+<span class="tt-label">Patients:</span> &lt;SUM(Total Patients)&gt;
+<span class="tt-label">&lt;Condition Param&gt; Rate:</span> &lt;Selected Condition Rate&gt;
+<span class="tt-label">Avg SDoH Score:</span> &lt;AVG(Avg Sdoh Score)&gt;
+<span class="tt-label">Poverty Rate:</span> &lt;AVG(Avg Poverty Rate)&gt;
+<span class="tt-label">Uninsured Rate:</span> &lt;AVG(Avg Uninsured Rate)&gt;
+<span class="tt-label">No Vehicle:</span> &lt;AVG(Avg No Vehicle Rate)&gt;</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Narrative</div>
+        <div class="narrative">This interactive map lets care coordinators pinpoint which census block groups carry the highest burden for each chronic condition — overlaid on social determinants like poverty, lack of insurance, and transportation barriers. Switching the <em>Condition</em> parameter reveals spatial hot spots that shift by disease: opioid involvement is concentrated in urban Grant County core blocks, while diabetes and obesity track more closely with high-poverty rural areas. This intelligence drives where mobile health units, community health workers, or targeted outreach programs should be deployed.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Dashboard Assembly</div>
+        <div class="db-layout">
+          <div class="db-row">
+            <div class="db-cell filter-bar full">PARAMETER CONTROL: Condition Selector · FILTER: County</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell accent" style="flex:2">Choropleth Map — Block Group Condition Rate</div>
+            <div class="db-cell" style="flex:1">Top 10 Block Groups (Bar)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1.5">Poverty vs SDoH Scatter</div>
+            <div class="db-cell" style="flex:1.5">SDoH Component Heatmap</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#57606a;margin-top:8px">Filter action: clicking a BG on the map filters the scatter and heatmap. Size: 1200 × 900 px.</p>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="view-card" id="mv3">
+    <div class="view-header">
+      <div class="view-num">Dashboard 3</div>
+      <h2>Encounter Utilization</h2>
+      <span class="view-tag">Utilization</span>
+      <span class="view-tag">Facility</span>
+      <span class="view-tag">Trend</span>
+    </div>
+    <div class="view-body">
+
+      <div class="section">
+        <div class="section-title">Datasource</div>
+        <p><code>mv_encounter_utilization</code> — one row per (facility, payer, month, encounter class) combination. No additional joins needed.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Relationships / Joins</div>
+        <p>Self-contained. Optional secondary join for facility geocoding: export <code>providers_facility</code> (name, city, lat/lon) and join on <code>Facility Name</code> if a map-by-facility view is desired.</p>
+        <div class="rel-block">mv_encounter_utilization  <span class="rel-arrow">[optional]←[facility_name]→</span>  facility_geo_export.csv</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tableau Calculated Fields</div>
+        <table>
+          <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>Patient Responsibility Rate</code></td>
+              <td><code>SUM([Total Patient Responsibility]) / SUM([Total Claim Cost])</code></td>
+              <td>Share of cost borne by patients</td>
+            </tr>
+            <tr>
+              <td><code>Payer Coverage Rate</code></td>
+              <td><code>SUM([Total Payer Coverage]) / SUM([Total Claim Cost])</code></td>
+              <td>Share covered by payers</td>
+            </tr>
+            <tr>
+              <td><code>Chronic Disease %</code></td>
+              <td><code>SUM([Chronic Disease Encounters]) / SUM([Encounter Count])</code></td>
+              <td>Proportion of encounters flagged as chronic-disease-related</td>
+            </tr>
+            <tr>
+              <td><code>Opioid Encounter %</code></td>
+              <td><code>SUM([Opioid Encounters]) / SUM([Encounter Count])</code></td>
+              <td>Opioid-related encounter share</td>
+            </tr>
+            <tr>
+              <td><code>Encounter Month (Date)</code></td>
+              <td><code>DATETRUNC('month', [Encounter Month])</code></td>
+              <td>Ensure correct date axis (DATETRUNC already applied in SQL, use as-is)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Worksheet Assembly Steps</div>
+        <ol class="steps">
+          <li><b>Sheet 1 — Monthly Trend Line:</b> Cols = <code>Encounter Month</code> (continuous date), Rows = <code>SUM(Encounter Count)</code>. Color = <code>Encounter Class</code>. Line chart. Add reference line at overall monthly average.</li>
+          <li><b>Sheet 2 — Facility Volume Bars:</b> Rows = <code>Facility Name</code> (sort by total), Cols = <code>SUM(Encounter Count)</code>. Segmented bars by <code>Encounter Class</code>. Show <code>Unique Patients</code> on label.</li>
+          <li><b>Sheet 3 — Cost Waterfall by Facility:</b> Rows = <code>Facility Name</code>, dual axis: <code>SUM(Total Claim Cost)</code> (bar) and <code>AVG(Avg Claim Cost)</code> (line). Color bars by <code>Facility Type</code>.</li>
+          <li><b>Sheet 4 — Payer Coverage vs Patient Responsibility:</b> Stacked bar per <code>Payer Name</code>: bottom = <code>SUM(Total Payer Coverage)</code>, top = <code>SUM(Total Patient Responsibility)</code>. Sort by total claim cost.</li>
+          <li><b>Sheet 5 — Chronic &amp; Opioid Encounter KPIs:</b> Two text sheets: <code>Chronic Disease %</code> and <code>Opioid Encounter %</code> formatted as large bold percentages.</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tooltip Template (Facility Volume)</div>
+        <div class="tooltip-box"><span class="tt-label">Facility:</span> &lt;Facility Name&gt; (&lt;Facility Type&gt;)
+<span class="tt-label">Encounter Class:</span> &lt;Encounter Class&gt;
+<span class="tt-label">Encounters:</span> &lt;SUM(Encounter Count)&gt;
+<span class="tt-label">Unique Patients:</span> &lt;SUM(Unique Patients)&gt;
+<span class="tt-label">Total Claim Cost:</span> $&lt;SUM(Total Claim Cost)&gt;
+<span class="tt-label">Avg Cost/Encounter:</span> $&lt;AVG(Avg Claim Cost)&gt;
+<span class="tt-label">Payer Coverage:</span> &lt;Payer Coverage Rate&gt;
+<span class="tt-label">Chronic Disease Encounters:</span> &lt;Chronic Disease %&gt;</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Narrative</div>
+        <div class="narrative">Encounter utilization drives resource planning and payer contract negotiations. The monthly trend line surfaces seasonal demand spikes — especially relevant for Grant County where winter respiratory conditions and summer accident injuries shift inpatient volumes. The facility breakdown makes visible which Marion Health facilities bear the highest acute care burden, while the cost waterfall quantifies payer shortfalls. Chronic-disease and opioid encounter flags help compliance officers monitor population health program impact over time.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Dashboard Assembly</div>
+        <div class="db-layout">
+          <div class="db-row">
+            <div class="db-cell filter-bar full">FILTERS: Date Range (slider) · Encounter Class · Facility Type · Payer</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell accent" style="flex:1">KPI: Total Encounters</div>
+            <div class="db-cell accent" style="flex:1">KPI: Chronic Disease %</div>
+            <div class="db-cell accent" style="flex:1">KPI: Opioid Encounter %</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:3">Monthly Encounter Trend (Line, color = Encounter Class)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1.5">Facility Volume (Bar)</div>
+            <div class="db-cell" style="flex:1.5">Claim Cost Waterfall + Payer Coverage Stack</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="view-card" id="mv4">
+    <div class="view-header">
+      <div class="view-num">Dashboard 4</div>
+      <h2>Medication Utilization</h2>
+      <span class="view-tag">Pharmacy</span>
+      <span class="view-tag">Payer</span>
+      <span class="view-tag">Cost</span>
+    </div>
+    <div class="view-body">
+
+      <div class="section">
+        <div class="section-title">Datasource</div>
+        <p><code>mv_medication_utilization</code> — one row per (RxNorm code, payer). No joins needed. The <code>medication_names</code> column provides display labels; <code>reason_descriptions</code> provides clinical context.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Relationships / Joins</div>
+        <p>Optional enrichment: connect a static CSV mapping RxNorm codes to drug class (e.g., opioid, antihypertensive, antidiabetic, antidepressant) for color-coding by therapeutic class.</p>
+        <div class="rel-block">mv_medication_utilization  <span class="rel-arrow">[optional]←[rxnorm_code]→</span>  rxnorm_drug_class.csv</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tableau Calculated Fields</div>
+        <table>
+          <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>Out-of-Pocket Cost</code></td>
+              <td><code>SUM([Total Cost]) - SUM([Total Payer Coverage])</code></td>
+              <td>Patient-borne medication expense</td>
+            </tr>
+            <tr>
+              <td><code>Payer Coverage %</code></td>
+              <td><code>SUM([Total Payer Coverage]) / NULLIF(SUM([Total Cost]), 0)</code></td>
+              <td>Payer share of drug spend</td>
+            </tr>
+            <tr>
+              <td><code>Cost Per Patient</code></td>
+              <td><code>SUM([Total Cost]) / SUM([Unique Patients])</code></td>
+              <td>Average spend per unique patient on this drug</td>
+            </tr>
+            <tr>
+              <td><code>Med Display Name</code></td>
+              <td><code>LEFT([Medication Names], 40)</code></td>
+              <td>Truncate long concatenated names for axis legibility</td>
+            </tr>
+            <tr>
+              <td><code>Is Opioid Class</code></td>
+              <td><code>CONTAINS(LOWER([Reason Descriptions]), "opioid") OR CONTAINS(LOWER([Reason Descriptions]), "overdose") OR CONTAINS(LOWER([Reason Descriptions]), "addiction")</code></td>
+              <td>Boolean flag for opioid-associated medications</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Worksheet Assembly Steps</div>
+        <ol class="steps">
+          <li><b>Sheet 1 — Top 20 Medications by Spend:</b> Rows = <code>Med Display Name</code> (top 20 by <code>SUM(Total Cost)</code>), Cols = <code>SUM(Total Cost)</code>. Bar chart. Color = <code>Is Opioid Class</code>. Label = <code>Prescription Count</code>.</li>
+          <li><b>Sheet 2 — Payer Coverage by Drug:</b> Stacked bar per <code>Med Display Name</code>: payer coverage (bottom) vs out-of-pocket (top). Sort by total cost descending.</li>
+          <li><b>Sheet 3 — Cost per Prescription by Payer:</b> Rows = <code>Payer Name</code>, Cols = <code>AVG(Avg Cost Per Prescription)</code>. Color = <code>Payer Ownership</code> (GOVERNMENT vs PRIVATE).</li>
+          <li><b>Sheet 4 — Prescription Volume Bubble Chart:</b> Cols = <code>SUM(Prescription Count)</code>, Rows = <code>AVG(Avg Cost Per Prescription)</code>. Size = <code>SUM(Unique Patients)</code>. Detail = <code>Rxnorm Code</code>, <code>Med Display Name</code>. Color = <code>Is Opioid Class</code>. Identifies high-volume low-cost vs low-volume high-cost medications.</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tooltip Template (Top 20 Spend)</div>
+        <div class="tooltip-box"><span class="tt-label">Medication:</span> &lt;Medication Names&gt;
+<span class="tt-label">RxNorm Code:</span> &lt;Rxnorm Code&gt;
+<span class="tt-label">Prescriptions:</span> &lt;SUM(Prescription Count)&gt;
+<span class="tt-label">Unique Patients:</span> &lt;SUM(Unique Patients)&gt;
+<span class="tt-label">Total Spend:</span> $&lt;SUM(Total Cost)&gt;
+<span class="tt-label">Payer Coverage:</span> $&lt;SUM(Total Payer Coverage)&gt; (&lt;Payer Coverage %&gt;)
+<span class="tt-label">Patient Cost:</span> $&lt;Out-of-Pocket Cost&gt;
+<span class="tt-label">Prescribed For:</span> &lt;Reason Descriptions&gt;</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Narrative</div>
+        <div class="narrative">Medication costs are a primary driver of healthcare spend in Grant County, where chronic disease burden — diabetes at 14%, opioid disorder well above state averages — translates directly into high pharmacy utilization. This dashboard helps pharmacy directors and care managers identify the highest-spend drug categories, which payers are covering them adequately, and which patients bear disproportionate out-of-pocket costs. The opioid flag highlights medications associated with addiction treatment or pain management pathways, enabling monitoring of formulary adherence and Medication-Assisted Treatment (MAT) access.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Dashboard Assembly</div>
+        <div class="db-layout">
+          <div class="db-row">
+            <div class="db-cell filter-bar full">FILTERS: Payer Name · Payer Ownership · Is Opioid Class (toggle)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell accent" style="flex:1">KPI: Total Rx Spend</div>
+            <div class="db-cell accent" style="flex:1">KPI: Avg Cost/Rx</div>
+            <div class="db-cell accent" style="flex:1">KPI: Avg Payer Coverage %</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:2">Top 20 Medications by Total Spend</div>
+            <div class="db-cell" style="flex:1">Cost/Rx by Payer</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1.5">Payer Coverage Stack (by Drug)</div>
+            <div class="db-cell" style="flex:1.5">Volume vs Cost Bubble Chart</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="view-card" id="mv5">
+    <div class="view-header">
+      <div class="view-num">Dashboard 5</div>
+      <h2>Risk Stratification</h2>
+      <span class="view-tag">Care Management</span>
+      <span class="view-tag">Patient-Level</span>
+      <span class="view-tag">SDoH</span>
+      <span class="view-tag">Opioid</span>
+    </div>
+    <div class="view-body">
+
+      <div class="section">
+        <div class="section-title">Datasource</div>
+        <p><code>mv_risk_stratification</code> — one row per patient. This is the only patient-level view; all others are pre-aggregated. Contains full demographics, geography, risk scores, tier labels, payer, and encounter financial summary.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Relationships / Joins</div>
+        <p>No additional joins are required for the core dashboard. The view already surfaces county, block group GEOID, ZCTA, current payer, and risk scores in a single flat row per patient.</p>
+        <div class="rel-block">mv_risk_stratification  (self-contained, 1 row per patient_id)</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tableau Calculated Fields</div>
+        <table>
+          <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>Dual High Risk</code></td>
+              <td><code>[Sdoh Tier] = "High" AND [Opioid Tier] = "High"</code></td>
+              <td>Flags patients who are high risk on both axes — highest-priority care management targets</td>
+            </tr>
+            <tr>
+              <td><code>Age Group</code></td>
+              <td><code>IF [Age] &lt; 18 THEN "&lt;18" ELSEIF [Age] &lt; 35 THEN "18–34" ELSEIF [Age] &lt; 50 THEN "35–49" ELSEIF [Age] &lt; 65 THEN "50–64" ELSE "65+" END</code></td>
+              <td>Readable age bands for segmentation</td>
+            </tr>
+            <tr>
+              <td><code>Net Patient Cost</code></td>
+              <td><code>SUM([Total Claim Cost]) - SUM([Total Payer Coverage])</code></td>
+              <td>Total out-of-pocket financial burden per patient</td>
+            </tr>
+            <tr>
+              <td><code>Risk Matrix Quadrant</code></td>
+              <td><code>STR([Sdoh Tier]) + " SDoH / " + STR([Opioid Tier]) + " Opioid"</code></td>
+              <td>Combined label for 3×3 quadrant matrix</td>
+            </tr>
+            <tr>
+              <td><code>Is Deceased</code></td>
+              <td><code>NOT ISNULL([Death Date])</code></td>
+              <td>Boolean for alive/deceased segmentation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Worksheet Assembly Steps</div>
+        <ol class="steps">
+          <li><b>Sheet 1 — Risk Scatter Matrix:</b> Cols = <code>Sdoh Score</code>, Rows = <code>Opioid Score</code>. Detail = <code>Patient Id</code>. Color = <code>Risk Matrix Quadrant</code>. Shape = <code>Is Deceased</code> (circle vs X). Add reference lines at score = 25 and score = 50 to draw quadrant boundaries visually. Tooltip shows patient detail.</li>
+          <li><b>Sheet 2 — 3×3 Heatmap:</b> Rows = <code>Sdoh Tier</code>, Cols = <code>Opioid Tier</code>. Color = <code>COUNT(Patient Id)</code>. Annotation = patient count. This gives the at-a-glance tier distribution.</li>
+          <li><b>Sheet 3 — High-Risk Patient List:</b> Filter to <code>Sdoh Tier = High OR Opioid Tier = High</code>. Columns: Last Name, First Name, Age, City, Current Payer, SDoH Score, Opioid Score, Encounter Count, Net Patient Cost. Sort by <code>SDoH Score + Opioid Score</code> descending. Enable public-safe display (no real PII — synthetic only).</li>
+          <li><b>Sheet 4 — SDoH Component Radar / Bar:</b> For each of the five SDoH sub-scores (poverty, uninsured, unemployed, no vehicle, low edu), show <code>AVG</code> values for each tier (Low / Medium / High). Grouped bar chart.</li>
+          <li><b>Sheet 5 — Financial Burden by Risk Tier:</b> Rows = <code>Sdoh Tier</code>, Cols = <code>AVG(Net Patient Cost)</code>. Color = <code>Opioid Tier</code>. Reveals how risk tiers correlate with financial strain.</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tooltip Template (Risk Scatter)</div>
+        <div class="tooltip-box"><span class="tt-label">Patient:</span> &lt;First Name&gt; &lt;Last Name&gt;  |  Age: &lt;Age&gt;
+<span class="tt-label">City:</span> &lt;City&gt;  |  Block Group: &lt;Block Group Geoid&gt;
+<span class="tt-label">SDoH Score:</span> &lt;Sdoh Score&gt; (&lt;Sdoh Tier&gt;)
+<span class="tt-label">Opioid Score:</span> &lt;Opioid Score&gt; (&lt;Opioid Tier&gt;)
+<span class="tt-label">Opioid Condition:</span> &lt;Opioid Condition Flag&gt;  |  Opioid Rx: &lt;Opioid Rx Flag&gt;
+<span class="tt-label">Current Payer:</span> &lt;Current Payer&gt;
+<span class="tt-label">Encounters:</span> &lt;Encounter Count&gt;  |  Total Cost: $&lt;Total Claim Cost&gt;
+<span class="tt-label">Status:</span> &lt;IF Is Deceased THEN "Deceased" ELSE "Alive" END&gt;</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Narrative</div>
+        <div class="narrative">Risk stratification is the engine of proactive care management. The scatter plot places every patient in a two-dimensional risk space: social determinants on one axis, opioid vulnerability on the other. The 49 patients scoring ≥ 50 on the opioid axis represent priority candidates for Medication-Assisted Treatment enrollment and naloxone distribution. Dual high-risk patients (elevated on both axes) are the highest-complexity cases — likely requiring wrap-around services that bridge housing, employment, and clinical care. The financial burden analysis demonstrates that high-risk patients also carry the heaviest out-of-pocket costs, making financial navigation services a critical companion to clinical interventions.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Dashboard Assembly</div>
+        <div class="db-layout">
+          <div class="db-row">
+            <div class="db-cell filter-bar full">FILTERS: SDoH Tier · Opioid Tier · City · Age Group · Current Payer · Is Deceased (toggle)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell accent" style="flex:1">KPI: Total Patients</div>
+            <div class="db-cell accent" style="flex:1">KPI: High SDoH Count</div>
+            <div class="db-cell accent" style="flex:1">KPI: High Opioid Count</div>
+            <div class="db-cell accent" style="flex:1">KPI: Dual High Risk</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:2">Risk Scatter Matrix (SDoH vs Opioid score)</div>
+            <div class="db-cell" style="flex:1">3×3 Tier Heatmap</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:3">High-Risk Patient List (sortable table)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1.5">SDoH Component Bars by Tier</div>
+            <div class="db-cell" style="flex:1.5">Financial Burden by Risk Tier</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#57606a;margin-top:8px">Filter action: selecting patients in the scatter filters the patient list. Note — all patient data is synthetic (Synthea-generated); no real PHI is present.</p>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="view-card" id="mv6">
+    <div class="view-header">
+      <div class="view-num">Dashboard 6</div>
+      <h2>Payer Mix Summary</h2>
+      <span class="view-tag">Payer</span>
+      <span class="view-tag">Coverage</span>
+      <span class="view-tag">Revenue</span>
+    </div>
+    <div class="view-body">
+
+      <div class="section">
+        <div class="section-title">Datasource</div>
+        <p><code>mv_payer_mix_summary</code> — one row per (payer, encounter class). Contains both encounter-level aggregates and payer-level totals (<code>payer_revenue</code>, <code>unique_customers</code>, <code>member_months</code>, <code>qols_avg</code>).</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Relationships / Joins</div>
+        <p>No additional joins required. The view includes all payer financial dimensions. Note that <code>payer_revenue</code> / <code>unique_customers</code> / <code>member_months</code> are payer-level constants repeated across encounter-class rows — use <code>ATTR()</code> or a LOD expression to avoid double-counting.</p>
+        <div class="rel-block">mv_payer_mix_summary  (self-contained)
+  WARNING: payer_revenue, member_months, unique_customers
+  repeat per encounter_class row — use FIXED LOD:
+  { FIXED [Payer Name] : SUM([Payer Revenue]) }</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tableau Calculated Fields</div>
+        <table>
+          <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>Coverage Ratio</code></td>
+              <td><code>SUM([Total Covered]) / NULLIF(SUM([Total Billed]), 0)</code></td>
+              <td>What fraction of billed claims each payer covers</td>
+            </tr>
+            <tr>
+              <td><code>Uncovered Gap</code></td>
+              <td><code>SUM([Total Uncovered])</code></td>
+              <td>Total uncompensated care per payer-class combo</td>
+            </tr>
+            <tr>
+              <td><code>Payer Revenue (LOD)</code></td>
+              <td><code>{ FIXED [Payer Name] : MAX([Payer Revenue]) }</code></td>
+              <td>Non-duplicated payer-level revenue regardless of row fan-out</td>
+            </tr>
+            <tr>
+              <td><code>Member Months (LOD)</code></td>
+              <td><code>{ FIXED [Payer Name] : MAX([Member Months]) }</code></td>
+              <td>Payer enrollment depth</td>
+            </tr>
+            <tr>
+              <td><code>PMPM (Per Member Per Month)</code></td>
+              <td><code>SUM([Total Billed]) / NULLIF([Member Months (LOD)], 0)</code></td>
+              <td>Industry-standard payer efficiency metric</td>
+            </tr>
+            <tr>
+              <td><code>Payer Tier</code></td>
+              <td><code>IF [Payer Type] = "GOVERNMENT" THEN "Public" ELSE "Commercial" END</code></td>
+              <td>Simplified ownership grouping</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Worksheet Assembly Steps</div>
+        <ol class="steps">
+          <li><b>Sheet 1 — Payer Mix Pie / Treemap:</b> Dimension = <code>Payer Name</code>. Size = <code>SUM(Unique Patients)</code>. Color = <code>Payer Tier</code>. Use Treemap for more than 6 payers to avoid unreadable slices.</li>
+          <li><b>Sheet 2 — Coverage Rate Bar:</b> Rows = <code>Payer Name</code> (sort by <code>Coverage Ratio</code> desc), Cols = <code>Coverage Ratio</code>. Color gradient = coverage % (red = low, green = high). Add reference line at 80% (benchmark).</li>
+          <li><b>Sheet 3 — Billed vs Covered Stacked Bar by Encounter Class:</b> Cols = <code>Encounter Class</code>, Rows = dual axis: <code>SUM(Total Billed)</code> (bar) with <code>SUM(Total Covered)</code> overlay. Color = <code>Payer Name</code>.</li>
+          <li><b>Sheet 4 — PMPM Comparison:</b> Rows = <code>Payer Name</code>, Cols = <code>PMPM</code>. Bar chart. Color = <code>Payer Tier</code>. Useful for contract benchmark discussions.</li>
+          <li><b>Sheet 5 — QOLS Distribution:</b> Rows = <code>Payer Name</code>, Cols = <code>ATTR(Qols Avg)</code>. Bar chart. Annotate with payer-tier color. Quality of life scores illustrate member health outcomes by plan.</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tooltip Template (Coverage Rate Bar)</div>
+        <div class="tooltip-box"><span class="tt-label">Payer:</span> &lt;Payer Name&gt; (&lt;Payer Type&gt;)
+<span class="tt-label">Encounter Class:</span> &lt;Encounter Class&gt;
+<span class="tt-label">Encounters:</span> &lt;SUM(Encounter Count)&gt;
+<span class="tt-label">Unique Patients:</span> &lt;SUM(Unique Patients)&gt;
+<span class="tt-label">Total Billed:</span> $&lt;SUM(Total Billed)&gt;
+<span class="tt-label">Total Covered:</span> $&lt;SUM(Total Covered)&gt;
+<span class="tt-label">Coverage Rate:</span> &lt;Coverage Ratio&gt;
+<span class="tt-label">Uncovered Gap:</span> $&lt;Uncovered Gap&gt;
+<span class="tt-label">PMPM:</span> $&lt;PMPM&gt;
+<span class="tt-label">Avg QOLS:</span> &lt;ATTR(Qols Avg)&gt;</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Narrative</div>
+        <div class="narrative">Payer mix directly determines Marion Health's financial health and its ability to invest in community programs. Government payers (Medicare, Medicaid) typically cover a larger share of Grant County's uninsured and underinsured population, but reimburse at lower rates — creating a coverage gap that commercial plans do not fully offset. The PMPM metric and QOLS average allow leadership to compare payer efficiency and member health outcomes side-by-side, informing value-based contract negotiations. The uncovered gap chart makes visible the volume of uncompensated care that community benefit programs must absorb.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Dashboard Assembly</div>
+        <div class="db-layout">
+          <div class="db-row">
+            <div class="db-cell filter-bar full">FILTERS: Payer Type (Gov / Commercial) · Encounter Class</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell accent" style="flex:1">KPI: Total Billed</div>
+            <div class="db-cell accent" style="flex:1">KPI: Avg Coverage Rate</div>
+            <div class="db-cell accent" style="flex:1">KPI: Total Uncovered Gap</div>
+            <div class="db-cell accent" style="flex:1">KPI: Avg PMPM</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1">Payer Mix Treemap</div>
+            <div class="db-cell" style="flex:2">Coverage Rate Bar (all payers)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1.5">Billed vs Covered by Encounter Class</div>
+            <div class="db-cell" style="flex:1">PMPM Comparison</div>
+            <div class="db-cell" style="flex:0.8">QOLS Bars</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="view-card" id="mv7">
+    <div class="view-header">
+      <div class="view-num">Dashboard 7</div>
+      <h2>Claim Financials (Revenue Cycle)</h2>
+      <span class="view-tag">Revenue Cycle</span>
+      <span class="view-tag">Claims</span>
+      <span class="view-tag">A/R</span>
+    </div>
+    <div class="view-body">
+
+      <div class="section">
+        <div class="section-title">Datasource</div>
+        <p><code>mv_claim_financials</code> — one row per claim. Contains claim-level charges, payments, adjustments, outstanding balances, payer details, and patient demographics. Granular revenue cycle data.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Relationships / Joins</div>
+        <p>No joins required. Primary and secondary payer names are already denormalized into the view. Optional: join a service-line crosswalk CSV if procedure codes need grouping into DRG or service line.</p>
+        <div class="rel-block">mv_claim_financials  (self-contained per claim_id)
+  Optional: &lt;claim_id&gt; → procedure_code_crosswalk.csv
+            for service-line roll-up</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tableau Calculated Fields</div>
+        <table>
+          <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>Net Revenue</code></td>
+              <td><code>SUM([Total Payments]) - SUM([Total Adjustments])</code></td>
+              <td>Actual net revenue after contractual adjustments</td>
+            </tr>
+            <tr>
+              <td><code>Collection Rate</code></td>
+              <td><code>SUM([Total Payments]) / NULLIF(SUM([Total Charged]), 0)</code></td>
+              <td>Payments ÷ charges — key RCM KPI</td>
+            </tr>
+            <tr>
+              <td><code>Adjustment Rate</code></td>
+              <td><code>SUM([Total Adjustments]) / NULLIF(SUM([Total Charged]), 0)</code></td>
+              <td>Contractual write-off proportion</td>
+            </tr>
+            <tr>
+              <td><code>Total Outstanding</code></td>
+              <td><code>SUM([Outstanding Primary]) + SUM([Outstanding Secondary]) + SUM([Outstanding P])</code></td>
+              <td>Combined A/R balance across all payer tiers</td>
+            </tr>
+            <tr>
+              <td><code>Claim Status Label</code></td>
+              <td><code>IF [Status Primary] = "CLOSED" AND [Status Secondary] = "CLOSED" THEN "Fully Closed" ELSEIF [Status Primary] = "CLOSED" THEN "Primary Closed" ELSEIF [Status Primary] = "OPEN" THEN "Open" ELSE "Other" END</code></td>
+              <td>Readable claim lifecycle stage</td>
+            </tr>
+            <tr>
+              <td><code>Monthly Billed Trend</code></td>
+              <td>(use <code>Service Month</code> on date axis directly)</td>
+              <td>Time-series billed volume</td>
+            </tr>
+            <tr>
+              <td><code>Denial / Open Risk</code></td>
+              <td><code>[Status Primary] = "OPEN"</code></td>
+              <td>Boolean flag for open primary claims — A/R risk</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Worksheet Assembly Steps</div>
+        <ol class="steps">
+          <li><b>Sheet 1 — Monthly Revenue Trend:</b> Cols = <code>Service Month</code> (continuous), Rows = dual axis: <code>SUM(Total Charged)</code> (bar, grey) and <code>SUM(Net Revenue)</code> (line, blue). Add <code>SUM(Total Outstanding)</code> as a third line (amber). Color the bar by <code>Primary Payer Type</code>.</li>
+          <li><b>Sheet 2 — Claim Status Distribution:</b> Pie or stacked bar of <code>COUNT(Claim Id)</code> by <code>Claim Status Label</code>. Color: Fully Closed = green, Primary Closed = blue, Open = red. Annotate with % of total.</li>
+          <li><b>Sheet 3 — Collection Rate by Primary Payer:</b> Rows = <code>Primary Payer</code>, Cols = <code>Collection Rate</code>. Bar chart. Color gradient from red (low) to green (high). Reference line at industry benchmark (90%).</li>
+          <li><b>Sheet 4 — Outstanding A/R by Payer:</b> Rows = <code>Primary Payer</code>, Cols = <code>SUM(Total Outstanding)</code>. Breakdown by <code>Claim Status Label</code>. Shows where collections attention should focus.</li>
+          <li><b>Sheet 5 — Charge vs Payment Scatter by County:</b> Cols = <code>SUM(Total Charged)</code>, Rows = <code>SUM(Total Payments)</code>. Detail = <code>Patient County</code>. Color = <code>Primary Payer Type</code>. Identify counties with systematically poor collection rates.</li>
+          <li><b>Sheet 6 — Demographics vs Outstanding:</b> Rows = <code>Gender</code>, then <code>Race</code>. Cols = <code>SUM(Total Outstanding)</code>. Highlights equity dimensions in A/R burden.</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tooltip Template (Monthly Trend)</div>
+        <div class="tooltip-box"><span class="tt-label">Month:</span> &lt;Service Month&gt;
+<span class="tt-label">Total Charged:</span> $&lt;SUM(Total Charged)&gt;
+<span class="tt-label">Total Payments:</span> $&lt;SUM(Total Payments)&gt;
+<span class="tt-label">Total Adjustments:</span> $&lt;SUM(Total Adjustments)&gt;
+<span class="tt-label">Net Revenue:</span> $&lt;Net Revenue&gt;
+<span class="tt-label">Collection Rate:</span> &lt;Collection Rate&gt;
+<span class="tt-label">Total Outstanding:</span> $&lt;Total Outstanding&gt;
+<span class="tt-label">Open Claims:</span> &lt;COUNTD(IF Denial / Open Risk THEN Claim Id END)&gt;</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Narrative</div>
+        <div class="narrative">The revenue cycle dashboard gives CFOs and billing managers a real-time picture of claim health. For Marion Health — a regional system serving a high-Medicaid, high-uninsured population — collection rates below 90% signal systemic payer denials or patient inability to pay. The outstanding A/R by payer chart pinpoints which payers require escalation. The demographic breakdown of outstanding balances surfaces equity issues: if one race or gender group carries disproportionate unpaid balances, that signals a financial navigation gap. Monthly trend lines allow year-over-year benchmarking and capture the impact of policy changes (e.g., Medicaid expansion cycles, new coding updates) on net revenue.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Dashboard Assembly</div>
+        <div class="db-layout">
+          <div class="db-row">
+            <div class="db-cell filter-bar full">FILTERS: Service Month (date range slider) · Primary Payer · Claim Status Label · Patient County · Gender</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell accent" style="flex:1">KPI: Total Charged</div>
+            <div class="db-cell accent" style="flex:1">KPI: Net Revenue</div>
+            <div class="db-cell accent" style="flex:1">KPI: Collection Rate</div>
+            <div class="db-cell accent" style="flex:1">KPI: Total Outstanding A/R</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:3">Monthly Revenue Trend (Charged bar + Net Revenue + Outstanding lines)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1">Claim Status Pie</div>
+            <div class="db-cell" style="flex:2">Collection Rate by Primary Payer (Bar)</div>
+          </div>
+          <div class="db-row">
+            <div class="db-cell" style="flex:1.5">Outstanding A/R by Payer</div>
+            <div class="db-cell" style="flex:0.8">Charge vs Payment by County</div>
+            <div class="db-cell" style="flex:0.8">Outstanding by Demographics</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#57606a;margin-top:8px">Size: 1200 × 1000 px. Filter action: clicking a payer on Sheet 3 filters Sheets 4 and 5. All claim data is synthetic (Synthea); no real financial PHI is present.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    Made with IBM Bob
+  </footer>
+
+</div>
+</body>
+</html>

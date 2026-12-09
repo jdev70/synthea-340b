@@ -1,0 +1,116 @@
+﻿# =============================================================================
+# Synthea-Enhanced — root .gitignore
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Secrets / environment
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+
+# Testing & coverage
+.tox/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+
+# mypy / pyright
+.mypy_cache/
+.dmypy.json
+.pyright/
+
+# ---------------------------------------------------------------------------
+# Django
+# ---------------------------------------------------------------------------
+# Local SQLite databases (dev only — Postgres used in prod)
+*.sqlite3
+db.sqlite3
+
+# Django static/media collected at deploy time
+staticfiles/
+mediafiles/
+
+# ---------------------------------------------------------------------------
+# Synthea (Java / Gradle) — output & build artefacts
+# ---------------------------------------------------------------------------
+synthea/output/
+synthea/build/
+synthea/.gradle/
+synthea/bin/
+synthea/out/
+synthea/failed_exports/
+synthea/**/*.log
+synthea/lib/custom/*.jar
+synthea/src/main/resources/version.txt
+
+# ---------------------------------------------------------------------------
+# Large / generated data files
+# ---------------------------------------------------------------------------
+# TIGER/Line geographic source files (downloaded, not authored)
+data/raw/geography/
+data/raw/addresses/
+
+# Processed / derived outputs (reproducible from raw data + scripts)
+data/processed/
+
+# Runtime data copies inside the backend
+backend/data/
+
+# ---------------------------------------------------------------------------
+# Scratch / temporary files
+# ---------------------------------------------------------------------------
+opioid_search.txt
+response_error.html
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ---------------------------------------------------------------------------
+# OS artefacts
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Editors & IDEs
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.history/
+*.code-workspace
+
+# ---------------------------------------------------------------------------
+# Node (if a frontend is added later)
+# ---------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*

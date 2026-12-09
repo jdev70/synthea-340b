@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tableau Roadmap — Tobacco / Nicotine Prevention | Marion Health 2026–2029</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+  }
+  .doc-header .service-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7c5cd8;
+    margin-bottom: 6px;
+  }
+  .doc-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f2328;
+    line-height: 1.3;
+  }
+  .doc-header .subtitle {
+    font-size: 13px;
+    color: #57606a;
+    margin-top: 4px;
+  }
+  .doc-header .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 12px;
+  }
+  .meta-item { font-size: 12px; color: #57606a; }
+  .meta-item strong { color: #1f2328; }
+
+  /* ── Section heading ── */
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #1f2328;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  /* ── Prose ── */
+  p { margin-bottom: 10px; color: #1f2328; }
+  p:last-child { margin-bottom: 0; }
+
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: #7c5cd8;
+  }
+
+  pre.code-block {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 12px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    color: #1f2328;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 10px;
+  }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  thead th {
+    background: #f7f8fa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #57606a;
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 2px solid #e5e7eb;
+  }
+  tbody td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+    color: #1f2328;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: #f7f8fa; }
+  td.formula {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12px;
+    color: #7c5cd8;
+  }
+
+  /* ── Ordered list ── */
+  ol.steps {
+    padding-left: 22px;
+    margin: 0;
+  }
+  ol.steps li {
+    margin-bottom: 10px;
+    color: #1f2328;
+  }
+  ol.steps li strong { color: #1f2328; }
+  ol.steps li .sheet-meta {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #57606a;
+  }
+
+  /* ── Tooltip block ── */
+  .tooltip-wrap { margin-bottom: 10px; }
+  .tooltip-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #57606a;
+    margin-bottom: 6px;
+  }
+  pre.tooltip-block {
+    background: #1f2328;
+    color: #e5e7eb;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 12px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    white-space: pre-wrap;
+    line-height: 1.7;
+  }
+  pre.tooltip-block .lbl { color: #93c5fd; font-weight: 700; }
+
+  /* ── Narrative blockquote ── */
+  blockquote.narrative {
+    border-left: 4px solid #f59e0b;
+    background: #fffef5;
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 10px;
+    color: #1f2328;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  blockquote.narrative p { margin-bottom: 8px; }
+  blockquote.narrative p:last-child { margin-bottom: 0; }
+
+  /* ── Pill badges ── */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.03em;
+  }
+  .pill-primary { background: #ede9fe; color: #7c5cd8; }
+  .pill-year1   { background: #dbeafe; color: #3b82d4; }
+  .pill-other   { background: #f3f4f6; color: #57606a; }
+
+  /* ── Dashboard mockup ── */
+  .dash-outer {
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f7f8fa;
+    font-size: 12px;
+  }
+  .dash-titlebar {
+    background: #1f2328;
+    color: #e5e7eb;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .dash-filter-bar {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #57606a;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .dash-filter-bar .filter-chip {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 3px 10px;
+    color: #1f2328;
+    font-size: 12px;
+  }
+  .dash-kpi-row {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .kpi-card {
+    flex: 1;
+    padding: 12px 14px;
+    border-right: 1px solid #e5e7eb;
+    background: #ffffff;
+  }
+  .kpi-card:last-child { border-right: none; }
+  .kpi-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #57606a; }
+  .kpi-value { font-size: 22px; font-weight: 700; color: #3b82d4; margin: 2px 0 1px; }
+  .kpi-sub   { font-size: 10px; color: #57606a; }
+
+  .dash-sheet-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .dash-sheet {
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    background: #ffffff;
+  }
+  .dash-sheet.half  { width: 50%; }
+  .dash-sheet.full  { width: 100%; border-right: none; }
+  .dash-sheet.third { width: 33.333%; }
+  .dash-sheet.half:nth-child(2n) { border-right: none; }
+  .dash-sheet.third:nth-child(3n) { border-right: none; }
+  .dash-sheet-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #57606a;
+    margin-bottom: 6px;
+  }
+  .dash-sheet-body {
+    height: 90px;
+    background: #f7f8fa;
+    border: 1px dashed #e5e7eb;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #57606a;
+    font-size: 11px;
+  }
+  .dash-sheet-body.tall { height: 120px; }
+
+  /* ── Inline list ── */
+  ul.cols-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding-left: 0;
+    list-style: none;
+    margin-bottom: 10px;
+  }
+  ul.cols-list li {
+    font-size: 12px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 2px 8px;
+    color: #1f2328;
+  }
+
+  /* ── Footer ── */
+  .doc-footer {
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 12px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════ -->
+  <header class="doc-header">
+    <div class="service-tag">Service Line · Tobacco / Nicotine Prevention</div>
+    <h1>Tableau Public Roadmap — Tobacco Cessation</h1>
+    <div class="subtitle">Marion Health Implementation Plan 2026–2029</div>
+    <div class="meta-row">
+      <div class="meta-item"><strong>Materialized View</strong> mv_ip_tobacco_cessation</div>
+      <div class="meta-item"><strong>Primary County</strong> Grant (FIPS 18053)</div>
+      <div class="meta-item"><strong>Outreach Counties</strong> Blackford (18009), Jay (18099)</div>
+      <div class="meta-item"><strong>Dashboard Size</strong> 1200 × 900 px</div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       1. DATASOURCE
+  ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">1 · Datasource</div>
+
+    <p>Connect Tableau Desktop to the PostgreSQL server using the parameters below, then select the pre-aggregated view <code>mv_ip_tobacco_cessation</code> as the single data source. No live extract refresh is required for Tableau Public — export a <code>.hyper</code> extract before publishing.</p>
+
+    <pre class="code-block">Server:    &lt;your-postgres-host&gt;
+Port:      5432
+Database:  &lt;your-database&gt;
+Schema:    public          (or the schema where the view resides)
+View:      mv_ip_tobacco_cessation
+Auth:      Username / Password (read-only reporting role recommended)
+SSL:       Require (TLS 1.2+)</pre>
+
+    <p><strong>Grain:</strong> Each row represents one county × city × demographic segment (gender, race, ethnicity, age_decade, current_payer, payer_ownership). All numeric columns are pre-aggregated counts or averages — no row-level patient data is exposed.</p>
+
+    <p><strong>Available columns:</strong></p>
+    <ul class="cols-list">
+      <li>county</li><li>city</li><li>gender</li><li>race</li><li>ethnicity</li>
+      <li>age_decade</li><li>current_payer</li><li>payer_ownership</li>
+      <li>patient_count</li><li>active_smoker_n</li><li>copd_n</li>
+      <li>depression_comorbidity_n</li><li>on_cessation_rx_n</li>
+      <li>transport_barrier_n</li><li>high_poverty_n</li><li>uninsured_n</li>
+      <li>avg_sdoh_score</li><li>avg_poverty_rate</li>
+      <li>avg_no_vehicle_rate</li><li>avg_low_edu_rate</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       2. RELATIONSHIPS
+  ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">2 · Relationships &amp; Joins</div>
+
+    <p><strong>No joins are required.</strong> The view is fully self-contained at the county / city / demographic grain. All analysis can be driven from a single logical table in Tableau's data model.</p>
+
+    <p><strong>Optional — Spatial join for choropleth map:</strong> To render a county-fill map, add the Indiana county shapefile (or GeoJSON) as a second data source in Tableau and create a relationship on:</p>
+
+    <pre class="code-block">mv_ip_tobacco_cessation.[county]  =  county_shapefile.[COUNTY_NAME]
+
+-- If county names do not match exactly, use a calculated relationship key:
+UPPER(TRIM([county]))  =  UPPER(TRIM([COUNTY_NAME]))</pre>
+
+    <p>Use a <strong>Relationship</strong> (not a join) so that filtering one side does not duplicate rows on the other. Set the relationship cardinality to <em>Many-to-One</em> (many demographic rows per county geometry).</p>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       3. CALCULATED FIELDS
+  ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">3 · Tableau Calculated Fields</div>
+
+    <p>Create all fields below in the data pane before building worksheets. Right-click the data source → <em>Create Calculated Field</em>.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Field Name</th>
+          <th style="width:44%">Formula</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Smoking Prevalence</strong></td>
+          <td class="formula">SUM([active_smoker_n]) / SUM([patient_count])</td>
+          <td>Share of the patient population who are active smokers. Format as % (1 decimal).</td>
+        </tr>
+        <tr>
+          <td><strong>COPD Rate</strong></td>
+          <td class="formula">SUM([copd_n]) / SUM([patient_count])</td>
+          <td>Proportion of patients with a COPD diagnosis. Format as % (1 decimal).</td>
+        </tr>
+        <tr>
+          <td><strong>Cessation Rx Coverage</strong></td>
+          <td class="formula">SUM([on_cessation_rx_n]) / SUM([active_smoker_n])</td>
+          <td>Fraction of active smokers currently on a cessation medication (varenicline, bupropion, NRT). Format as % (1 decimal).</td>
+        </tr>
+        <tr>
+          <td><strong>Unmet Cessation Need</strong></td>
+          <td class="formula">SUM([active_smoker_n]) - SUM([on_cessation_rx_n])</td>
+          <td>Absolute count of active smokers not yet receiving cessation treatment. Format as integer.</td>
+        </tr>
+        <tr>
+          <td><strong>Dual Risk (Smoking + Depression)</strong></td>
+          <td class="formula">SUM([depression_comorbidity_n]) / SUM([active_smoker_n])</td>
+          <td>Share of smokers who also carry a depression diagnosis — key BH cross-referral indicator for Year 3. Format as % (1 decimal).</td>
+        </tr>
+        <tr>
+          <td><strong>Transport Barrier Rate</strong></td>
+          <td class="formula">SUM([transport_barrier_n]) / SUM([patient_count])</td>
+          <td>Proportion of patients flagged with a transportation access barrier. Format as % (1 decimal).</td>
+        </tr>
+        <tr>
+          <td><strong>County Focus Tier</strong></td>
+          <td class="formula">IF [county] = "Grant"
+THEN "Primary"
+ELSEIF [county] IN ("Blackford","Jay")
+THEN "Year 1 Outreach"
+ELSE "Other"
+END</td>
+          <td>Categorical tier used for color encoding and conditional formatting. Drives legend in Sheet 1.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:12px;color:#57606a;">All rate fields are <strong>table calculations</strong> over aggregated measures; ensure they are defined at the correct level of detail. If denominators can be zero (e.g. no active smokers in a segment), wrap with <code>ZN()</code> or add a <code>IFNULL(…, 0)</code> guard as appropriate.</p>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       4. WORKSHEET ASSEMBLY
+  ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">4 · Worksheet Assembly Steps</div>
+
+    <ol class="steps">
+
+      <li>
+        <strong>Sheet 1 — Smoking Prevalence by County (Horizontal Bar)</strong>
+        <span class="sheet-meta">
+          Rows: <code>county</code> (sorted descending by <em>Smoking Prevalence</em>).
+          Columns: <em>Smoking Prevalence</em>.
+          Color: <em>County Focus Tier</em> — map "Primary" → <span style="color:#7c5cd8">#7c5cd8</span>, "Year 1 Outreach" → <span style="color:#3b82d4">#3b82d4</span>, "Other" → #adb5bd.
+          Add a <strong>Reference Line</strong> on the axis: Value = 0.197 (19.7% CDC PLACES Indiana state average), Label = "IN State Avg 19.7%", line color #f59e0b, dashed.
+          Label bars with <em>Smoking Prevalence</em> at end-of-bar.
+          Filter action: pass <code>county</code> to Sheet 4 and Sheet 5.
+        </span>
+      </li>
+
+      <li>
+        <strong>Sheet 2 — Cessation Rx Coverage Gap by County (Side-by-Side Bar)</strong>
+        <span class="sheet-meta">
+          Rows: <code>county</code>.
+          Columns: <code>SUM([active_smoker_n])</code> and <code>SUM([on_cessation_rx_n])</code> as two separate measures.
+          Use <em>Measure Names / Measure Values</em> on Color to produce side-by-side bars.
+          Color: active_smoker_n → #f87171 (muted red), on_cessation_rx_n → #3b82d4.
+          Add a <em>Calculated Field</em> annotation showing <em>Unmet Cessation Need</em> as a label on the gap.
+          Title: "Active Smokers vs. Patients on Cessation Rx by County".
+        </span>
+      </li>
+
+      <li>
+        <strong>Sheet 3 — Age / Gender Smoking Distribution (Population Pyramid)</strong>
+        <span class="sheet-meta">
+          Rows: <code>age_decade</code> (sorted ascending: 0–9, 10–19, 20–29, …).
+          Columns: use two axes — left axis <code>SUM([active_smoker_n])</code> for Male (negative values via a calculated field <code>IF [gender]="Male" THEN -[active_smoker_n] ELSE [active_smoker_n] END</code>); right axis for Female.
+          Color: <em>on_cessation_rx_n</em> (sequential color scale, low=#e0f2fe, high=#3b82d4) — use a dual axis with <code>SUM([on_cessation_rx_n])</code> as a circle mark sized by count, overlaid on the bars.
+          Format x-axis to show absolute values (remove the negative sign for Male bars using a custom number format).
+          Title: "Smoking Population by Age Decade &amp; Gender — Treatment Overlay".
+        </span>
+      </li>
+
+      <li>
+        <strong>Sheet 4 — SDoH Barriers for Smokers (Grouped Bar)</strong>
+        <span class="sheet-meta">
+          Rows: <code>county</code>.
+          Columns: <em>Measure Values</em> containing <code>SUM([transport_barrier_n])</code>, <code>SUM([high_poverty_n])</code>, <code>SUM([uninsured_n])</code>.
+          Color: <em>Measure Names</em> — transport → #f59e0b, high_poverty → #ef4444, uninsured → #8b5cf6.
+          Mark type: Side-by-side bars. Add <em>avg_sdoh_score</em> as a tooltip field.
+          Filter to Grant, Blackford, Jay counties via <em>County Focus Tier ≠ "Other"</em>.
+          Title: "SDoH Barriers Among Smoker Population — Focus Counties".
+        </span>
+      </li>
+
+      <li>
+        <strong>Sheet 5 — Depression Co-morbidity Among Smokers (Bar by County)</strong>
+        <span class="sheet-meta">
+          Rows: <code>county</code> (sorted descending by <em>Dual Risk (Smoking + Depression)</em>).
+          Columns: <em>Dual Risk (Smoking + Depression)</em>.
+          Color: continuous sequential scale, low=#fef3c7, high=#d97706 (amber spectrum).
+          Add <em>depression_comorbidity_n</em> absolute count as a label inside bar.
+          Add annotation: "BH Cross-Referral eligible (Year 3)" pointing to Grant County bar.
+          Title: "% of Smokers with Depression Co-morbidity — BH Referral Indicator".
+        </span>
+      </li>
+
+    </ol>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       5. TOOLTIPS
+  ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">5 · Tooltips</div>
+
+    <p>Apply the dark-background tooltip template below to Sheet 1, Sheet 2, and Sheet 5. In Tableau: Worksheet → Tooltip → paste the markup, enable <em>Include command buttons</em> = Off, background = <code>#1f2328</code>, font color = <code>#e5e7eb</code>.</p>
+
+    <div class="tooltip-wrap">
+      <div class="tooltip-label">Sheet 1 &amp; Sheet 2 — County Smoking Tooltip</div>
+      <pre class="tooltip-block"><span class="lbl">County:</span>              &lt;County&gt;
+<span class="lbl">Focus Tier:</span>          &lt;County Focus Tier&gt;
+──────────────────────────────────
+<span class="lbl">Active Smokers:</span>      &lt;SUM(active_smoker_n)&gt;
+<span class="lbl">Smoking Prevalence:</span>  &lt;Smoking Prevalence&gt;
+<span class="lbl">On Cessation Rx:</span>     &lt;SUM(on_cessation_rx_n)&gt;
+<span class="lbl">Rx Coverage:</span>         &lt;Cessation Rx Coverage&gt;
+<span class="lbl">Unmet Need:</span>          &lt;Unmet Cessation Need&gt;
+──────────────────────────────────
+<span class="lbl">COPD Rate:</span>           &lt;COPD Rate&gt;
+<span class="lbl">Avg SDoH Score:</span>      &lt;AVG(avg_sdoh_score)&gt;
+<span class="lbl">Transport Barrier:</span>   &lt;Transport Barrier Rate&gt;</pre>
+    </div>
+
+    <div class="tooltip-wrap">
+      <div class="tooltip-label">Sheet 5 — Depression Co-morbidity Tooltip</div>
+      <pre class="tooltip-block"><span class="lbl">County:</span>              &lt;County&gt;
+<span class="lbl">Active Smokers:</span>      &lt;SUM(active_smoker_n)&gt;
+<span class="lbl">Depression Comorbid:</span> &lt;SUM(depression_comorbidity_n)&gt;
+<span class="lbl">Dual Risk %:</span>         &lt;Dual Risk (Smoking + Depression)&gt;
+──────────────────────────────────
+<span class="lbl">BH Referral Tier:</span>    Year 3 eligible if Dual Risk &gt; 30%
+<span class="lbl">Avg Poverty Rate:</span>    &lt;AVG(avg_poverty_rate)&gt;</pre>
+    </div>
+
+    <p style="font-size:12px;color:#57606a;">For Sheet 3 (population pyramid), use the default light tooltip — dark backgrounds reduce legibility on the overlapping dual-axis marks. Include <code>age_decade</code>, <code>gender</code>, <code>SUM(active_smoker_n)</code>, and <code>SUM(on_cessation_rx_n)</code>.</p>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       6. NARRATIVE
+  ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">6 · Narrative</div>
+
+    <blockquote class="narrative">
+      <p>Grant County's smoking prevalence of <strong>19.7%</strong> (CDC PLACES) sits at <strong>1.41× the national average</strong> of 14.0%, making it the highest-burden county in the service area and the primary target for Marion Health's cessation investment throughout the 2026–2029 plan period; clinical programming, HUB commercial placements (No Menthol Sunday / Great American Smoke Out), and employee survey initiatives in Year 1 are designed to convert awareness into measurable reductions in <em>Smoking Prevalence</em> by Year 3.</p>
+      <p>Blackford and Jay Counties enter the plan as <strong>Year 1 community-outreach targets</strong> — school presentations, coalition meetings, and back-to-school activities in Year 2 build coalitions and normalize cessation messaging before clinical infrastructure is fully established; no-smoking signage placement and mayor engagement for disposal units in Years 2–3 extend environmental supports beyond the clinic walls.</p>
+      <p>Across all three focus counties, the <strong>cessation treatment gap</strong> — the delta between active smokers and those currently on a cessation medication — represents the most actionable near-term opportunity; Year 3's behavioral health cross-referral pathway specifically targets the ~30%+ of smokers with a co-occurring depression diagnosis, who respond better to combined pharmacotherapy and counseling and are currently receiving neither.</p>
+    </blockquote>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       7. DASHBOARD ASSEMBLY
+  ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-title">7 · Dashboard Assembly (1200 × 900 px)</div>
+
+    <p>Create a new dashboard, set size to <strong>Fixed — 1200 × 900 px</strong>. Use a vertical layout container as the root. Layer the components as shown in the visual grid below.</p>
+
+    <div class="dash-outer">
+      <!-- Title bar -->
+      <div class="dash-titlebar">Tobacco / Nicotine Prevention — Marion Health 2026–2029 &nbsp;|&nbsp; mv_ip_tobacco_cessation</div>
+
+      <!-- Filter bar -->
+      <div class="dash-filter-bar">
+        <strong style="color:#1f2328;font-size:12px;">Filters:</strong>
+        <span class="filter-chip">County ▾</span>
+        <span class="filter-chip">Age Decade ▾</span>
+        <span class="filter-chip">Gender ▾</span>
+        <span style="margin-left:auto;font-size:11px;color:#57606a;">Quick-filter dropdowns apply to all sheets via filter action</span>
+      </div>
+
+      <!-- KPI row -->
+      <div class="dash-kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Active Smokers</div>
+          <div class="kpi-value" style="color:#ef4444;">SUM</div>
+          <div class="kpi-sub">active_smoker_n · all focus counties</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cessation Rx Coverage</div>
+          <div class="kpi-value" style="color:#3b82d4;">%</div>
+          <div class="kpi-sub">on_cessation_rx_n / active_smoker_n</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unmet Need</div>
+          <div class="kpi-value" style="color:#7c5cd8;">COUNT</div>
+          <div class="kpi-sub">active_smoker_n − on_cessation_rx_n</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Transport Barrier Rate</div>
+          <div class="kpi-value" style="color:#f59e0b;">%</div>
+          <div class="kpi-sub">transport_barrier_n / patient_count</div>
+        </div>
+      </div>
+
+      <!-- Sheet grid row 1: Sheet 1 (60%) + Sheet 5 (40%) -->
+      <div class="dash-sheet-grid">
+        <div class="dash-sheet" style="width:60%;border-right:1px solid #e5e7eb;">
+          <div class="dash-sheet-title">Sheet 1 · Smoking Prevalence by County</div>
+          <div class="dash-sheet-body tall">Horizontal bar · Color = County Focus Tier · Ref line = 19.7%</div>
+        </div>
+        <div class="dash-sheet" style="width:40%;border-right:none;">
+          <div class="dash-sheet-title">Sheet 5 · Depression Co-morbidity</div>
+          <div class="dash-sheet-body tall">Bar · Color = Dual Risk % (amber scale)</div>
+        </div>
+      </div>
+
+      <!-- Sheet grid row 2: Sheet 2 (50%) + Sheet 4 (50%) -->
+      <div class="dash-sheet-grid">
+        <div class="dash-sheet" style="width:50%;border-right:1px solid #e5e7eb;">
+          <div class="dash-sheet-title">Sheet 2 · Cessation Rx Coverage Gap</div>
+          <div class="dash-sheet-body">Side-by-side bars · active_smoker vs on_cessation_rx</div>
+        </div>
+        <div class="dash-sheet" style="width:50%;border-right:none;">
+          <div class="dash-sheet-title">Sheet 4 · SDoH Barriers (Focus Counties)</div>
+          <div class="dash-sheet-body">Grouped bar · Transport / Poverty / Uninsured</div>
+        </div>
+      </div>
+
+      <!-- Sheet grid row 3: Sheet 3 full width -->
+      <div class="dash-sheet-grid">
+        <div class="dash-sheet" style="width:100%;border-right:none;border-bottom:none;">
+          <div class="dash-sheet-title">Sheet 3 · Age / Gender Population Pyramid — Treatment Overlay</div>
+          <div class="dash-sheet-body">Dual-axis pyramid · Left = Male · Right = Female · Circle overlay = on_cessation_rx_n</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:12px;font-size:12px;color:#57606a;">
+      <strong>Dashboard actions to configure:</strong>
+      (1) Filter action from Sheet 1 → all other sheets on <code>county</code>.
+      (2) Filter action from Sheet 4 SDoH bars → Sheet 3 (population pyramid) on <code>county</code>.
+      (3) Highlight action on <em>County Focus Tier</em> applied globally.
+      KPI cards are <strong>Text sheets</strong> with a single aggregated measure, formatted with a large font (28px), no axes, no grid lines.
+    </p>
+
+    <p style="font-size:12px;color:#57606a;">
+      <strong>Year-phase annotation layer:</strong> Add a floating text object below the title bar listing implementation milestones:
+      <span class="pill pill-primary">Year 1</span> School outreach · HUB commercial · Employee survey &nbsp;
+      <span class="pill pill-year1">Year 2</span> Back-to-school · No-smoking signage &nbsp;
+      <span class="pill pill-other">Year 3</span> Mayor engagement · Anti-vape billboard · BH cross-referral
+    </p>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="doc-footer">Made with IBM Bob</footer>
+
+</div>
+</body>
+</html>

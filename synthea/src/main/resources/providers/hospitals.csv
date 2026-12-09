@@ -1,0 +1,31 @@
+Id,name,address,city,state,zip,phone,utilization,lat,lon
+1,Marion Health - MGH Campus,441 N. Wabash Ave.,Marion,IN,46952,(765) 660-6000,0,40.5648777,-85.6655051
+17,Family Medicine Center - South,1406 W. Bella Dr.,Marion,IN,46953,(765) 660-7720,0,40.53,-85.675
+3,MGH Express Urgent Care,1130 N. Baldwin Ave.,Marion,IN,46952,(765) 660-7480,0,40.571295,-85.6758644
+4,Patient Financial Services,513 N. River Rd.,Marion,IN,46952,(765) 660-6100,0,40.5927249,-85.6773019
+5,Professional Arts Center,500 N. Wabash Ave.,Marion,IN,46952,,0,40.564881,-85.665877
+6,Main Radiology,441 N. Wabash Ave.,Marion,IN,46952,(765) 660-6200,0,40.5648777,-85.6655051
+7,Marion Surgeons,330 N. Wabash Ave.,Marion,IN,46952,(765) 660-7500,0,40.5640663,-85.6652042
+8,Urology Center of Marion Health,330 N. Wabash Ave.,Marion,IN,46952,(765) 660-7460,0,40.5640663,-85.6652042
+9,Lung Center of Marion Health,330 N. Wabash Ave.,Marion,IN,46952,(765) 660-7690,0,40.5640663,-85.6652042
+10,Family Medicine Center - Marion,330 N. Wabash Ave.,Marion,IN,46952,(765) 660-7630,0,40.5640663,-85.6652042
+11,Marion Health Pediatric Center,330 N. Wabash Ave.,Marion,IN,46952,(765) 660-7660,0,40.5640663,-85.6652042
+12,Diagnostics - Northwood,1379 N. Baldwin Ave.,Marion,IN,46952,(765) 660-7940,0,40.576613,-85.672201
+13,Sleep Lab,1387 N. Baldwin Ave.,Marion,IN,46952,(765) 660-7930,0,40.576826,-85.6719174
+14,Marion Family Practice,1391 N. Baldwin Ave.,Marion,IN,46952,(765) 660-7900,0,40.5775643,-85.6709349
+15,"Physical, Occupational and Speech Therapy - Outpatient",1393 N. Baldwin Ave.,Marion,IN,46952,(765) 660-7990,0,40.5769857,-85.6717046
+16,Family Medicine Center - Northwood,1399 N. Baldwin Ave.,Marion,IN,46952,(765) 660-7550,0,40.5778536,-85.6705492
+20,Obstetrics & Gynecology,1419 W. Bella Dr.,Marion,IN,46953,(765) 660-7580,0,40.53,-85.675
+22,Medical Oncology & Hematology,831 N. Theatre Dr.,Marion,IN,46952,(765) 660-7800,0,40.56,-85.67
+24,Sports Medicine & Orthopedics,1406 W. Bella Drive,Marion,IN,46953,(765) 660-7470,0,40.53,-85.675
+27,Family Medicine Center - Gas City,4781 Kay Bee Dr.,Gas City,IN,46933,(765) 660-7840,0,40.485,-85.59
+21,Marion Health Work Solutions,1136 N. Baldwin Ave.,Marion,IN,46952,(765) 660-7440,0,40.5714043,-85.6758667
+28,Diagnostics - Gas City,4781 Kay Bee Dr.,Gas City,IN,46933,(765) 660-7850,0,40.485,-85.59
+23,Advanced Wound Ostomy & Hyperbaric Medicine Center,330 N. Wabash Ave.,Marion,IN,46952,(765) 660-6670,0,40.5640663,-85.6652042
+30,Marion Health Family Medicine Residency Clinic,1411 W. Bella Drive,Marion,IN,46953,(765) 660-7790,0,40.53,-85.675
+25,Family Medicine Center - Converse,308 N. Jefferson St.,Converse,IN,46919,(765) 660-7870,0,40.5801221,-85.8732059
+26,Family Medicine Center - Swayzee,2651 S. 800 W.,Swayzee,IN,46986,(765) 660-7860,0,40.5133299,-85.8257714
+29,Fairmount Medical Associates,157 W. 8th St.,Fairmount,IN,46928,(765) 660-7880,0,40.4156779,-85.6506501
+2,Marion Health - East Campus,911 Marion Health Drive,Gas City,IN,46933,(765) 660-7300,0,40.485,-85.59
+18,Diagnostics - South (Laboratory),1408 W. Bella Dr.,Marion,IN,46953,(765) 660-7700,0,40.53,-85.675
+19,Diagnostics-South (Radiology),1410 W. Bella Dr.,Marion,IN,46953,(765) 660-7770,0,40.53,-85.675

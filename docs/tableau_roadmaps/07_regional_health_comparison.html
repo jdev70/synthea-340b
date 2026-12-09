@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tableau Roadmap — Regional Health Comparison | Marion Health 2026–2029</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #ffffff;
+    color: #1f2328;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 24px 48px;
+  }
+
+  /* ── Header ── */
+  .header-badge {
+    display: inline-block;
+    background: #3b82d4;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f2328;
+    line-height: 1.3;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: #57606a;
+    margin-top: 4px;
+  }
+  .header-divider {
+    border: none;
+    border-top: 2px solid #3b82d4;
+    margin: 18px 0 28px;
+  }
+
+  /* ── Section titles ── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #57606a;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+  }
+
+  section { margin-bottom: 36px; }
+
+  /* ── Code ── */
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12.5px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: #1f2328;
+  }
+  pre {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12.5px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.7;
+    color: #1f2328;
+  }
+
+  /* ── Tables ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  th {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: #57606a;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td { border: 1px solid #e5e7eb; padding: 7px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f8fa; }
+  td code { white-space: pre-wrap; word-break: break-word; }
+
+  /* ── Info box ── */
+  .info-box {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #3b82d4;
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #1f2328;
+  }
+  .info-box + .info-box { margin-top: 10px; }
+  .info-box strong { color: #3b82d4; }
+
+  /* ── Narrative blockquote ── */
+  blockquote.narrative {
+    border-left: 4px solid #f59e0b;
+    background: #fffef5;
+    padding: 14px 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13.5px;
+    color: #1f2328;
+    line-height: 1.7;
+  }
+  blockquote.narrative cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #57606a;
+    font-style: normal;
+  }
+
+  /* ── Tooltip block ── */
+  .tooltip-block {
+    background: #1f2328;
+    color: #e5e7eb;
+    border-radius: 5px;
+    padding: 14px 16px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.9;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .tooltip-block .lbl { color: #93c5fd; font-weight: 600; }
+  .tooltip-block .val { color: #e5e7eb; }
+  .tooltip-block .sep { color: #57606a; }
+
+  /* ── Lists ── */
+  ol, ul { padding-left: 22px; }
+  li { margin-bottom: 6px; font-size: 13.5px; }
+  li strong { color: #1f2328; }
+
+  /* ── Worksheet blocks ── */
+  .sheet-block {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .sheet-block .sheet-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7c5cd8;
+    margin-bottom: 4px;
+  }
+  .sheet-block .sheet-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2328;
+    margin-bottom: 8px;
+  }
+  .sheet-block ol { margin: 0; padding-left: 20px; }
+  .sheet-block li { font-size: 13px; margin-bottom: 4px; }
+
+  /* ── KPI cards ── */
+  .kpi-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .kpi-card {
+    flex: 1 1 140px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-top: 3px solid #3b82d4;
+    border-radius: 4px;
+    padding: 12px 14px;
+    min-width: 140px;
+  }
+  .kpi-card.kpi-purple { border-top-color: #7c5cd8; }
+  .kpi-card.kpi-amber  { border-top-color: #f59e0b; }
+  .kpi-card.kpi-red    { border-top-color: #ef4444; }
+  .kpi-card.kpi-teal   { border-top-color: #14b8a6; }
+  .kpi-card .kpi-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #57606a; margin-bottom: 4px;
+  }
+  .kpi-card .kpi-value { font-size: 20px; font-weight: 700; color: #1f2328; }
+  .kpi-card .kpi-sub   { font-size: 11px; color: #57606a; margin-top: 2px; }
+
+  /* ── Dashboard mockup ── */
+  .dashboard-shell {
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12px;
+    background: #ffffff;
+  }
+  .db-topbar {
+    background: #1f2328;
+    color: #e5e7eb;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .db-topbar .db-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .db-filterbar {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 7px 14px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .db-filter-pill {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 11px; color: #57606a;
+  }
+  .db-kpi-row { display: flex; border-bottom: 1px solid #e5e7eb; }
+  .db-kpi {
+    flex: 1; padding: 10px 12px; border-right: 1px solid #e5e7eb; text-align: center;
+  }
+  .db-kpi:last-child { border-right: none; }
+  .db-kpi .dk-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: #57606a; }
+  .db-kpi .dk-val   { font-size: 17px; font-weight: 700; color: #1f2328; }
+  .db-kpi .dk-sub   { font-size: 10px; color: #57606a; margin-top: 1px; }
+  .db-body   { display: flex; height: 420px; }
+  .db-left   { width: 55%; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column; }
+  .db-right  { flex: 1; display: flex; flex-direction: column; }
+  .db-cell   {
+    flex: 1; border-bottom: 1px solid #e5e7eb; padding: 10px 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .db-cell:last-child { border-bottom: none; }
+  .db-cell-title {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; color: #57606a; margin-bottom: 6px;
+  }
+  .db-bar-row  { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .db-bar-label { font-size: 10px; color: #57606a; width: 64px; text-align: right; flex-shrink: 0; }
+  .db-bar-track { flex: 1; background: #e5e7eb; border-radius: 2px; height: 8px; }
+  .db-bar-fill  { height: 8px; border-radius: 2px; }
+  .db-bar-ref   { position: absolute; top: 0; height: 8px; width: 2px; background: #ef4444; }
+  .db-bar-wrap  { position: relative; flex: 1; }
+  .db-scatter-area {
+    flex: 1; position: relative; border: 1px solid #e5e7eb;
+    border-radius: 3px; background: #f7f8fa; overflow: hidden;
+  }
+  .db-dot-mark { position: absolute; border-radius: 50%; border: 1.5px solid #ffffff; }
+  .db-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .db-legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #57606a; }
+  .db-legend-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .db-caption { font-size: 9px; color: #57606a; margin-top: 4px; }
+
+  /* ── Schema grid ── */
+  .schema-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .schema-col  {
+    flex: 1 1 220px; background: #f7f8fa; border: 1px solid #e5e7eb;
+    border-radius: 4px; padding: 10px 12px; font-size: 12px;
+  }
+  .schema-col .col-head {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; color: #7c5cd8; margin-bottom: 6px;
+  }
+  .schema-col code { display: block; margin-bottom: 3px; background: none; border: none; padding: 0; color: #1f2328; font-size: 12px; }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 48px;
+    padding-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="header-badge">Marion Health · Tableau Public Roadmap</div>
+  <h1 class="header-title">Regional Health Comparison</h1>
+  <p class="header-sub">
+    Grant County vs. 8-County Service Area &nbsp;·&nbsp; All Health Statistics &nbsp;·&nbsp;
+    View: <code>mv_regional_health_comparison</code>
+  </p>
+  <hr class="header-divider" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       0. NARRATIVE
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">Clinical &amp; Community Context</div>
+    <blockquote class="narrative">
+      Grant County sits at the geographic and clinical center of Marion Health's nine-county service area, yet its population carries a disproportionate burden across nearly every major health indicator tracked by CDC PLACES. Diabetes prevalence of <strong>14.0%</strong> — nearly 1.6× the national average of 8.8% — is mirrored by depression rates of <strong>27.0%</strong> (4.5× the national rate of 6.0%), smoking prevalence of <strong>19.7%</strong> (1.4× national), and a poverty rate that significantly exceeds Indiana and national medians. This dashboard surfaces the full 15-indicator health profile for all nine counties simultaneously, positioning each county relative to Grant County and to national baselines, so leadership can identify where Grant faces the region's most acute burden, which surrounding counties share those risk profiles and may generate patient inflow, and where targeted service-line investments have the greatest comparative leverage across the region.
+      <cite>Sources: CDC PLACES 2024 (county-level crude prevalence); ACS 5-Year 2024 (block-group SDOH); Marion Health synthetic cohort (Grant County only)</cite>
+    </blockquote>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       1. DATASOURCE
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">1 · Datasource</div>
+    <div class="info-box" style="margin-bottom:10px;">
+      <strong>View name:</strong> <code>mv_regional_health_comparison</code><br />
+      <strong>Type:</strong> PostgreSQL materialized view &nbsp;·&nbsp;
+      <strong>Grain:</strong> One row per county × health measure (9 counties × 15 measures = 135 rows maximum)
+    </div>
+
+    <p style="font-size:13px; color:#57606a; margin-bottom:10px;">
+      The view is in <strong>long format</strong> — each row carries one (<code>county_name</code>, <code>measure_label</code>) combination. This design lets Tableau use a single <em>measure_label</em> quick filter to switch all worksheets between health indicators without rebuilding the workbook.
+    </p>
+
+    <p style="font-size:13px; color:#57606a; margin-bottom:8px;">Connection steps:</p>
+    <ol>
+      <li>Open Tableau → <strong>Connect → To a Server → PostgreSQL</strong>.</li>
+      <li>Enter server hostname, port (<code>5432</code>), database, username, and password.</li>
+      <li>In the schema dropdown select <code>public</code> (or the schema owning the view).</li>
+      <li>Search for <code>mv_regional_health_comparison</code> and drag it to the canvas.</li>
+      <li>Set <strong>Extract</strong> (required for Tableau Public). Full refresh is appropriate — the view has at most 135 rows.</li>
+      <li>Verify row count: with all 9 counties and 15 measures, expect exactly 135 rows (fewer if any county has NULL values for a measure).</li>
+    </ol>
+
+    <div class="info-box" style="margin-top:12px;">
+      <strong>Long-format grain:</strong> Do not try to pivot <code>county_value</code> in Tableau — the long format <em>is</em> the intended structure. Use <code>measure_label</code> as a dimension on Rows or as a filter, and <code>county_value</code> as the single numeric measure throughout. <code>delta_vs_national</code>, <code>delta_vs_grant</code>, and <code>burden_rank</code> are pre-computed in the view and require no calculated fields.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       2. SCHEMA REFERENCE
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">2 · Schema Reference</div>
+    <div class="schema-grid">
+      <div class="schema-col">
+        <div class="col-head">Dimensions</div>
+        <code>county_name</code>
+        <code>geoid</code>
+        <code>central_focus &nbsp;(boolean)</code>
+        <code>measure_id</code>
+        <code>measure_label</code>
+        <code>measure_category</code>
+      </div>
+      <div class="schema-col">
+        <div class="col-head">Measures — county stats</div>
+        <code>county_value &nbsp;(%)</code>
+        <code>national_ref &nbsp;(% national baseline)</code>
+        <code>grant_value &nbsp;(% Grant County)</code>
+        <code>delta_vs_national &nbsp;(pp)</code>
+        <code>delta_vs_grant &nbsp;(pp)</code>
+        <code>pct_above_national &nbsp;(%)</code>
+        <code>burden_rank &nbsp;(1–9)</code>
+      </div>
+      <div class="schema-col">
+        <div class="col-head">Measures — population &amp; risk</div>
+        <code>total_population</code>
+        <code>cohort_patient_count</code>
+        <code>avg_sdoh_score &nbsp;(0–100)</code>
+        <code>avg_opioid_score &nbsp;(0–100)</code>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:12px;">
+      <strong>measure_category values:</strong>
+      <code>Health Outcomes</code> &nbsp;·&nbsp;
+      <code>Unhealthy Behaviors</code> &nbsp;·&nbsp;
+      <code>Prevention</code> &nbsp;·&nbsp;
+      <code>Substance Use</code> &nbsp;·&nbsp;
+      <code>Social Determinants</code>
+      — use this field for <em>Color</em> or a top-level filter to group the 15 indicators.
+    </div>
+
+    <p style="font-size:13px; color:#57606a; margin-top:10px;">
+      <strong>National baselines</strong> embedded in the view (CDC PLACES 2024 national crude prevalence rates, percentage points):
+    </p>
+    <table style="margin-top:6px;">
+      <thead>
+        <tr><th>Measure</th><th>National Ref</th><th>Category</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Diabetes Prevalence</td><td>8.8%</td><td>Health Outcomes</td></tr>
+        <tr><td>Hypertension Prevalence</td><td>45.4%</td><td>Health Outcomes</td></tr>
+        <tr><td>Obesity Prevalence</td><td>31.5%</td><td>Health Outcomes</td></tr>
+        <tr><td>Current Smoking</td><td>14.0%</td><td>Unhealthy Behaviors</td></tr>
+        <tr><td>Depression Prevalence</td><td>6.0%</td><td>Health Outcomes</td></tr>
+        <tr><td>Poor Mental Health (≥14 days)</td><td>12.0%</td><td>Health Outcomes</td></tr>
+        <tr><td>Poor Physical Health (≥14 days)</td><td>11.5%</td><td>Health Outcomes</td></tr>
+        <tr><td>Lack of Health Insurance</td><td>9.6%</td><td>Prevention</td></tr>
+        <tr><td>No Routine Checkup (past yr)</td><td>22.1%</td><td>Prevention</td></tr>
+        <tr><td>Opioid Death Rate (/100k)</td><td>32.0</td><td>Substance Use</td></tr>
+        <tr><td>Poverty Rate</td><td>12.6%</td><td>Social Determinants</td></tr>
+        <tr><td>Uninsured Rate</td><td>8.6%</td><td>Social Determinants</td></tr>
+        <tr><td>Unemployment Rate</td><td>3.6%</td><td>Social Determinants</td></tr>
+        <tr><td>No-Vehicle Household Rate</td><td>8.7%</td><td>Social Determinants</td></tr>
+        <tr><td>Low Educational Attainment</td><td>11.9%</td><td>Social Determinants</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       3. RELATIONSHIPS
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">3 · Relationships &amp; Joins</div>
+    <p style="font-size:13px; margin-bottom:10px;">No joins are required. The view is fully self-contained for all 6 worksheets in this roadmap.</p>
+    <div class="info-box">
+      <strong>Optional — Mapbox GL map tile:</strong> For a filled county map, connect a second data source to
+      <code>GET /api/geography/counties/geojson/</code> (the GeoJSON endpoint from <code>mv_county_geojson</code>).
+      Relate the two sources on <code>county_name</code> (exact string). Tableau will use the GeoJSON geometry
+      for the map layer and the health profile rows from <code>mv_regional_health_comparison</code> as the
+      color-encoding measure. This relationship is optional — all chart worksheets work from the single view alone.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       4. CALCULATED FIELDS
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">4 · Calculated Fields</div>
+    <p style="font-size:13px; margin-bottom:10px;">
+      Because <code>delta_vs_national</code>, <code>delta_vs_grant</code>, and <code>burden_rank</code> are pre-computed in the view, very few calculated fields are needed. Create the following in <em>Analysis → Create Calculated Field</em>:
+    </p>
+    <table>
+      <thead>
+        <tr><th style="width:22%;">Field Name</th><th style="width:44%;">Formula</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>County Label</strong></td>
+          <td><code>IF [central_focus] THEN [county_name] + " ★" ELSE [county_name] END</code></td>
+          <td>Appends a star to Grant County in all axis and tooltip labels to visually anchor the focal county.</td>
+        </tr>
+        <tr>
+          <td><strong>Above National Baseline</strong></td>
+          <td><code>[delta_vs_national] > 0</code></td>
+          <td>Boolean — drives dual-color encoding (red = above baseline, blue = below) on the diverging bar chart.</td>
+        </tr>
+        <tr>
+          <td><strong>Direction Label</strong></td>
+          <td><code>IF [delta_vs_national] > 0 THEN "Above National" ELSE "Below / At National" END</code></td>
+          <td>Legend label for Sheet 2 diverging bars.</td>
+        </tr>
+        <tr>
+          <td><strong>Grant Highlight</strong></td>
+          <td><code>IF [central_focus] THEN "Grant County" ELSE "Surrounding Counties" END</code></td>
+          <td>Two-value dimension used for color encoding on Sheets 1 and 3 to emphasize Grant County bars.</td>
+        </tr>
+        <tr>
+          <td><strong>Burden Rank Label</strong></td>
+          <td><code>"#" + STR(INT([burden_rank]))</code></td>
+          <td>Formats burden_rank as "#1", "#2", etc. for bar end-of-bar labels.</td>
+        </tr>
+        <tr>
+          <td><strong>SDOH Index</strong></td>
+          <td><code>AVG([avg_sdoh_score])</code></td>
+          <td>Re-aggregates the pre-averaged score for use on Sheet 5 scatter x-axis. Use AVG, not SUM.</td>
+        </tr>
+        <tr>
+          <td><strong>Value Formatted</strong></td>
+          <td><code>STR(ROUND([county_value], 1)) + IF [measure_id] = "OPIOID_DEATH" THEN "" ELSE "%" END</code></td>
+          <td>Appends "%" to all measures except opioid death rate (/100k). Used in bar end labels and tooltips.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-box" style="margin-top:12px;">
+      <strong>No LOD expressions needed.</strong> The long-format grain means each cell already represents one county × one measure. Standard SUM/AVG aggregations on <code>county_value</code>, <code>delta_vs_national</code>, and <code>delta_vs_grant</code> produce the correct result without FIXED or INCLUDE level-of-detail overrides.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       5. WORKSHEET ASSEMBLY
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">5 · Worksheet Assembly Steps</div>
+
+    <!-- Sheet 1 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 1</div>
+      <div class="sheet-title">All-Measure Rankings — Horizontal Bar by County</div>
+      <ol>
+        <li>Drag <strong>County Label</strong> to <strong>Rows</strong>; sort descending by <code>AVG(county_value)</code>.</li>
+        <li>Drag <code>county_value</code> (AVG) to <strong>Columns</strong>.</li>
+        <li>Drag <code>measure_label</code> to <strong>Rows</strong> (nested inside county) — Tableau creates one bar per measure per county.</li>
+        <li>Drag <strong>Grant Highlight</strong> to <strong>Color</strong>: Grant County → <code>#3b82d4</code>, Surrounding Counties → <code>#adb5bd</code>.</li>
+        <li>Add a <strong>Reference Line</strong> per pane on the x-axis using <code>AVG([national_ref])</code>; label <em>"National Avg"</em>; line style dashed; color <code>#ef4444</code>.</li>
+        <li>Drag <strong>Value Formatted</strong> to <strong>Label</strong> (end of bar, right-aligned).</li>
+        <li>Add <code>measure_category</code> as a <strong>Filter</strong> — display as a multi-select quick filter so the user can isolate "Health Outcomes", "Social Determinants", etc.</li>
+        <li>Title: <em>"Health Indicator Rankings — All 9 Counties vs. National Baseline"</em>.</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 2 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 2</div>
+      <div class="sheet-title">Diverging Bar — Delta vs. National Baseline (All Counties)</div>
+      <ol>
+        <li>Filter <code>measure_label</code> to a single measure using a <strong>parameter</strong> (String, list of all 15 measure labels, default = "Diabetes Prevalence").</li>
+        <li>Drag <strong>County Label</strong> to <strong>Rows</strong>; sort descending by <code>AVG(delta_vs_national)</code>.</li>
+        <li>Drag <code>delta_vs_national</code> (AVG) to <strong>Columns</strong>.</li>
+        <li>Drag <strong>Above National Baseline</strong> to <strong>Color</strong>: True → <code>#ef4444</code>, False → <code>#3b82d4</code>.</li>
+        <li>Add a <strong>Reference Line</strong> at 0 on the x-axis; label <em>"National Baseline"</em>; solid line; color <code>#57606a</code>.</li>
+        <li>Drag <strong>Value Formatted</strong> to <strong>Label</strong> with conditional format: positive values show a "+" prefix using <code>IF [delta_vs_national] > 0 THEN "+" + [Value Formatted] ELSE [Value Formatted] END</code>.</li>
+        <li>Add <strong>Grant Highlight</strong> to <strong>Shape</strong> (mark type = Bar; Grant County bars outlined with <code>border color #1f2328</code> weight 2px to visually anchor).</li>
+        <li>Title: driven by parameter — use <em>"&lt;Parameters.Selected Measure&gt; — Delta vs. National Baseline"</em>.</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 3 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 3</div>
+      <div class="sheet-title">Side-by-Side Comparison — Grant County vs. Each Surrounding County</div>
+      <ol>
+        <li>Filter to a single <code>measure_label</code> using the same parameter from Sheet 2.</li>
+        <li>Drag <code>county_value</code> (AVG) to <strong>Columns</strong>.</li>
+        <li>Drag <strong>County Label</strong> to <strong>Rows</strong> (sorted descending by <code>county_value</code>).</li>
+        <li>Drag <code>grant_value</code> (AVG) as a second measure to <strong>Columns</strong> — Tableau creates a dual axis.</li>
+        <li>Right-click second axis → <em>Dual Axis → Synchronize Axis</em>. Set first axis mark type to Bar (color <strong>Grant Highlight</strong>); set second axis mark type to Line (or Gantt) at fixed color <code>#f59e0b</code>, labeled <em>"Grant County"</em>.</li>
+        <li>This produces every county's bar with a gold vertical line showing Grant's value for direct comparison on the same scale.</li>
+        <li>Drag <strong>Burden Rank Label</strong> to <strong>Label</strong> on the bar marks.</li>
+        <li>Title: <em>"&lt;Parameters.Selected Measure&gt; — 9-County Comparison with Grant County Reference Line"</em>.</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 4 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 4</div>
+      <div class="sheet-title">Category Spider — Radar-Style Multi-Measure Comparison (Packed Bubbles)</div>
+      <ol>
+        <li>No measure filter — show all 15 measures simultaneously.</li>
+        <li>Drag <code>measure_label</code> to <strong>Columns</strong> and <strong>County Label</strong> to <strong>Rows</strong>.</li>
+        <li>Change mark type to <strong>Square</strong>. Drag <code>county_value</code> (AVG) to <strong>Color</strong> with a sequential diverging palette: low = <code>#dbeafe</code> (light blue) → midpoint = white at <code>national_ref</code> → high = <code>#7f1d1d</code> (deep red). This creates a heat-map matrix instantly revealing which county × measure combinations have the highest burden.</li>
+        <li>Drag <strong>Value Formatted</strong> to <strong>Label</strong>; set font size 9px.</li>
+        <li>Drag <code>measure_category</code> to <strong>Columns</strong> shelf (ahead of <code>measure_label</code>) to group indicator columns by category with headers.</li>
+        <li>Drag <strong>Grant Highlight</strong> to <strong>Detail</strong> — Tableau will visually separate the Grant County row if border formatting is applied.</li>
+        <li>Title: <em>"Health Indicator Heat Map — 9-County Region"</em>.</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 5 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 5</div>
+      <div class="sheet-title">SDOH Burden vs. Health Outcome — Scatter by County</div>
+      <ol>
+        <li>Filter <code>measure_category</code> to <strong>Health Outcomes</strong> only; use a parameter to select a single <code>measure_label</code> (default = "Diabetes Prevalence").</li>
+        <li>Drag <strong>SDOH Index</strong> to <strong>Columns</strong> (x-axis = social determinant burden).</li>
+        <li>Drag <code>county_value</code> (AVG) to <strong>Rows</strong> (y-axis = health outcome rate).</li>
+        <li>Drag <strong>County Label</strong> to <strong>Detail</strong>; mark type = Circle.</li>
+        <li>Drag <code>total_population</code> (AVG) to <strong>Size</strong>; adjust size range min 8 px — circles sized by county population.</li>
+        <li>Drag <strong>Grant Highlight</strong> to <strong>Color</strong>: Grant County → <code>#3b82d4</code>, Surrounding → <code>#adb5bd</code>.</li>
+        <li>Add a <strong>Trend Line</strong> (linear, per pane) with confidence interval shading.</li>
+        <li>Add reference lines at the median of both axes.</li>
+        <li>Title: <em>"SDoH Burden vs. &lt;Parameters.Selected Measure&gt; — 9-County Region (size = population)"</em>.</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 6 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 6</div>
+      <div class="sheet-title">Grant County Focus — Rank Among Region (Bullet Chart per Category)</div>
+      <ol>
+        <li>Filter <code>central_focus</code> = True — this sheet shows Grant County rows only.</li>
+        <li>Drag <code>measure_label</code> to <strong>Rows</strong>; sort by <code>burden_rank</code> ascending.</li>
+        <li>Drag <code>county_value</code> (AVG) to <strong>Columns</strong> (bar = Grant's actual value).</li>
+        <li>Add a <strong>Reference Line</strong> per mark using <code>AVG(national_ref)</code>; label <em>"National"</em>; dashed red <code>#ef4444</code>.</li>
+        <li>Drag <strong>Burden Rank Label</strong> to <strong>Label</strong> — Grant's regional rank appears on every bar.</li>
+        <li>Color bars using <strong>Above National Baseline</strong>: above = <code>#ef4444</code>, at/below = <code>#3b82d4</code>.</li>
+        <li>Drag <code>measure_category</code> to <strong>Color</strong> <em>instead</em> for a category-color variant showing the full distribution by indicator group.</li>
+        <li>Title: <em>"Grant County — All Indicators with Regional Rank &amp; National Baseline"</em>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       6. TOOLTIPS
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">6 · Tooltip Configuration</div>
+    <p style="font-size:13px; margin-bottom:10px;">Apply the dark tooltip below to Sheets 1, 2, 3, and 6. In Tableau: <em>Worksheet → Tooltip</em> → paste the markup, background = <code>#1f2328</code>, text = <code>#e5e7eb</code>, <em>Include command buttons</em> = Off.</p>
+
+    <p style="font-size:12px; color:#57606a; margin-bottom:6px;">Standard county × measure tooltip (Sheets 1, 2, 3, 6):</p>
+    <div class="tooltip-block"><span class="lbl">County              </span><span class="sep">│ </span><span class="val">&lt;County Label&gt;</span>
+<span class="lbl">Measure             </span><span class="sep">│ </span><span class="val">&lt;measure_label&gt;</span>
+<span class="lbl">Category            </span><span class="sep">│ </span><span class="val">&lt;measure_category&gt;</span>
+<span class="sep">────────────────────────────────────────────</span>
+<span class="lbl">County Value        </span><span class="sep">│ </span><span class="val">&lt;Value Formatted&gt;</span>
+<span class="lbl">National Baseline   </span><span class="sep">│ </span><span class="val">&lt;AVG(national_ref)&gt;</span>
+<span class="lbl">Δ vs National       </span><span class="sep">│ </span><span class="val">&lt;AVG(delta_vs_national)&gt; pp</span>
+<span class="lbl">% Above National    </span><span class="sep">│ </span><span class="val">&lt;AVG(pct_above_national)&gt;%</span>
+<span class="sep">────────────────────────────────────────────</span>
+<span class="lbl">Grant County Value  </span><span class="sep">│ </span><span class="val">&lt;AVG(grant_value)&gt;</span>
+<span class="lbl">Δ vs Grant          </span><span class="sep">│ </span><span class="val">&lt;AVG(delta_vs_grant)&gt; pp</span>
+<span class="lbl">Regional Rank       </span><span class="sep">│ </span><span class="val">&lt;Burden Rank Label&gt; of 9</span>
+<span class="sep">────────────────────────────────────────────</span>
+<span class="lbl">Total Population    </span><span class="sep">│ </span><span class="val">&lt;AVG(total_population)&gt;</span>
+<span class="lbl">Avg SDoH Score      </span><span class="sep">│ </span><span class="val">&lt;SDOH Index&gt; / 100</span></div>
+
+    <p style="font-size:12px; color:#57606a; margin: 10px 0 6px;">Heat map tooltip (Sheet 4 — abbreviated, light background):</p>
+    <div class="tooltip-block"><span class="lbl">County   </span><span class="sep">│ </span><span class="val">&lt;County Label&gt;</span>
+<span class="lbl">Measure  </span><span class="sep">│ </span><span class="val">&lt;measure_label&gt;</span>
+<span class="lbl">Value    </span><span class="sep">│ </span><span class="val">&lt;Value Formatted&gt;</span>
+<span class="lbl">Rank     </span><span class="sep">│ </span><span class="val">&lt;Burden Rank Label&gt; of 9</span>
+<span class="lbl">Δ Natl   </span><span class="sep">│ </span><span class="val">&lt;AVG(delta_vs_national)&gt; pp</span></div>
+
+    <p style="font-size:12px; color:#57606a; margin: 10px 0 6px;">Scatter tooltip (Sheet 5):</p>
+    <div class="tooltip-block"><span class="lbl">County              </span><span class="sep">│ </span><span class="val">&lt;County Label&gt;</span>
+<span class="lbl">Population          </span><span class="sep">│ </span><span class="val">&lt;AVG(total_population)&gt;</span>
+<span class="lbl">SDoH Index (0–100)  </span><span class="sep">│ </span><span class="val">&lt;SDOH Index&gt;</span>
+<span class="lbl">Outcome Value       </span><span class="sep">│ </span><span class="val">&lt;Value Formatted&gt;</span>
+<span class="lbl">National Baseline   </span><span class="sep">│ </span><span class="val">&lt;AVG(national_ref)&gt;</span>
+<span class="lbl">Regional Rank       </span><span class="sep">│ </span><span class="val">&lt;Burden Rank Label&gt; of 9</span></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       7. DASHBOARD ASSEMBLY
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">7 · Dashboard Assembly</div>
+    <p style="font-size:13px; margin-bottom:10px;">
+      Set dashboard size to <strong>Fixed — 1280 × 960 px</strong>. Use a Vertical layout container as root; nest Horizontal containers for multi-column rows. The recommended layout places the heat map (Sheet 4) as the anchor — it gives the fullest read of all 9 counties × 15 measures at a glance — with the diverging bar (Sheet 2) and scatter (Sheet 5) in the lower half for drill-down.
+    </p>
+
+    <!-- KPI row -->
+    <p style="font-size:13px; font-weight:600; margin-bottom:8px;">KPI Cards — 4 Text objects in a horizontal container at top:</p>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Measures Tracked</div>
+        <div class="kpi-value">15</div>
+        <div class="kpi-sub">CDC PLACES + ACS SDOH</div>
+      </div>
+      <div class="kpi-card kpi-red">
+        <div class="kpi-label">Grant Above National</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">COUNT where delta_vs_national &gt; 0</div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-label">Grant Rank #1 in Region</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">COUNT where burden_rank = 1</div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-label">Avg SDoH Score</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">Grant County cohort (0–100)</div>
+      </div>
+    </div>
+
+    <!-- Mockup -->
+    <div class="dashboard-shell">
+      <div class="db-topbar">
+        <span class="db-dot" style="background:#ef4444;"></span>
+        <span class="db-dot" style="background:#f59e0b;"></span>
+        <span class="db-dot" style="background:#22c55e;"></span>
+        <span style="margin-left:6px;">Regional Health Comparison — Grant County &amp; 8-County Service Area</span>
+      </div>
+
+      <div class="db-filterbar">
+        <span style="font-size:11px;color:#57606a;font-weight:600;">Filters:</span>
+        <span class="db-filter-pill">Measure Category: All</span>
+        <span class="db-filter-pill">Selected Measure: Diabetes Prevalence</span>
+        <span class="db-filter-pill">County: All 9</span>
+      </div>
+
+      <!-- KPI strip -->
+      <div class="db-kpi-row">
+        <div class="db-kpi">
+          <div class="dk-label">Measures Tracked</div>
+          <div class="dk-val">15</div>
+          <div class="dk-sub">indicators</div>
+        </div>
+        <div class="db-kpi">
+          <div class="dk-label">Grant Above Natl</div>
+          <div class="dk-val" style="color:#ef4444;">11 / 15</div>
+          <div class="dk-sub">measures elevated</div>
+        </div>
+        <div class="db-kpi">
+          <div class="dk-label">Grant Rank #1</div>
+          <div class="dk-val" style="color:#7c5cd8;">6 / 15</div>
+          <div class="dk-sub">highest in region</div>
+        </div>
+        <div class="db-kpi">
+          <div class="dk-label">Avg SDoH Score</div>
+          <div class="dk-val">6.6</div>
+          <div class="dk-sub">cohort (0–100)</div>
+        </div>
+      </div>
+
+      <div class="db-body">
+        <!-- Left: heat map sketch -->
+        <div class="db-left">
+          <div class="db-cell" style="flex:2;">
+            <div class="db-cell-title">Health Indicator Heat Map — Sheet 4</div>
+            <!-- 5 counties × 5 measures sketch -->
+            <div style="display:grid;grid-template-columns:70px repeat(5,1fr);gap:2px;font-size:9px;">
+              <div></div>
+              <div style="text-align:center;color:#57606a;padding:2px;">Diabetes</div>
+              <div style="text-align:center;color:#57606a;padding:2px;">Smoking</div>
+              <div style="text-align:center;color:#57606a;padding:2px;">Depression</div>
+              <div style="text-align:center;color:#57606a;padding:2px;">Poverty</div>
+              <div style="text-align:center;color:#57606a;padding:2px;">Opioid</div>
+              <!-- Grant row -->
+              <div style="color:#3b82d4;font-weight:700;padding:2px 4px;">Grant ★</div>
+              <div style="background:#fca5a5;border-radius:2px;padding:3px;text-align:center;">14.0%</div>
+              <div style="background:#fca5a5;border-radius:2px;padding:3px;text-align:center;">19.7%</div>
+              <div style="background:#f87171;border-radius:2px;padding:3px;text-align:center;">27.0%</div>
+              <div style="background:#fca5a5;border-radius:2px;padding:3px;text-align:center;">18.4%</div>
+              <div style="background:#e5e7eb;border-radius:2px;padding:3px;text-align:center;">22.6</div>
+              <!-- Delaware -->
+              <div style="color:#57606a;padding:2px 4px;">Delaware</div>
+              <div style="background:#fed7aa;border-radius:2px;padding:3px;text-align:center;">12.8%</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">18.2%</div>
+              <div style="background:#fed7aa;border-radius:2px;padding:3px;text-align:center;">22.1%</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">16.9%</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">28.4</div>
+              <!-- Howard -->
+              <div style="color:#57606a;padding:2px 4px;">Howard</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">11.2%</div>
+              <div style="background:#e5e7eb;border-radius:2px;padding:3px;text-align:center;">15.3%</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">20.4%</div>
+              <div style="background:#e5e7eb;border-radius:2px;padding:3px;text-align:center;">14.2%</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">26.1</div>
+              <!-- Blackford -->
+              <div style="color:#57606a;padding:2px 4px;">Blackford</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">13.1%</div>
+              <div style="background:#fed7aa;border-radius:2px;padding:3px;text-align:center;">20.5%</div>
+              <div style="background:#fed7aa;border-radius:2px;padding:3px;text-align:center;">24.8%</div>
+              <div style="background:#fca5a5;border-radius:2px;padding:3px;text-align:center;">19.1%</div>
+              <div style="background:#fed7aa;border-radius:2px;padding:3px;text-align:center;">31.2</div>
+              <!-- Miami -->
+              <div style="color:#57606a;padding:2px 4px;">Miami</div>
+              <div style="background:#e5e7eb;border-radius:2px;padding:3px;text-align:center;">10.4%</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">17.8%</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">21.3%</div>
+              <div style="background:#fde68a;border-radius:2px;padding:3px;text-align:center;">15.8%</div>
+              <div style="background:#fca5a5;border-radius:2px;padding:3px;text-align:center;">38.9</div>
+            </div>
+            <div class="db-caption">Heat Map (Sheet 4) — color intensity = burden above national baseline · 5 of 15 measures shown</div>
+          </div>
+          <div class="db-cell">
+            <div class="db-cell-title">Diverging Bar — Δ vs National (Sheet 2)</div>
+            <div class="db-bar-row">
+              <div class="db-bar-label">Grant ★</div>
+              <div class="db-bar-wrap">
+                <div class="db-bar-track"><div class="db-bar-fill" style="width:75%;background:#ef4444;"></div></div>
+              </div>
+              <span style="font-size:10px;color:#ef4444;margin-left:4px;">+5.2 pp</span>
+            </div>
+            <div class="db-bar-row">
+              <div class="db-bar-label">Blackford</div>
+              <div class="db-bar-wrap">
+                <div class="db-bar-track"><div class="db-bar-fill" style="width:55%;background:#ef4444;"></div></div>
+              </div>
+              <span style="font-size:10px;color:#ef4444;margin-left:4px;">+4.3 pp</span>
+            </div>
+            <div class="db-bar-row">
+              <div class="db-bar-label">Delaware</div>
+              <div class="db-bar-wrap">
+                <div class="db-bar-track"><div class="db-bar-fill" style="width:40%;background:#ef4444;"></div></div>
+              </div>
+              <span style="font-size:10px;color:#ef4444;margin-left:4px;">+4.0 pp</span>
+            </div>
+            <div class="db-bar-row">
+              <div class="db-bar-label">Wells</div>
+              <div class="db-bar-wrap">
+                <div class="db-bar-track"><div class="db-bar-fill" style="width:20%;background:#3b82d4;"></div></div>
+              </div>
+              <span style="font-size:10px;color:#3b82d4;margin-left:4px;">−1.1 pp</span>
+            </div>
+            <div class="db-caption">Diverging Bar (Sheet 2) · measure = Diabetes Prevalence · national ref = 8.8%</div>
+          </div>
+        </div>
+
+        <!-- Right: scatter + grant focus -->
+        <div class="db-right">
+          <div class="db-cell" style="flex:2;">
+            <div class="db-cell-title">SDoH vs Outcome Scatter — Sheet 5</div>
+            <div class="db-scatter-area">
+              <!-- Approximate dot positions: x = sdoh burden, y = outcome rate -->
+              <div class="db-dot-mark" style="width:22px;height:22px;background:#3b82d4;left:52%;top:20%;"></div>
+              <div style="position:absolute;left:57%;top:18%;font-size:9px;color:#3b82d4;font-weight:700;">Grant ★</div>
+              <div class="db-dot-mark" style="width:16px;height:16px;background:#adb5bd;left:44%;top:34%;"></div>
+              <div class="db-dot-mark" style="width:14px;height:14px;background:#adb5bd;left:35%;top:48%;"></div>
+              <div class="db-dot-mark" style="width:18px;height:18px;background:#adb5bd;left:48%;top:30%;"></div>
+              <div class="db-dot-mark" style="width:12px;height:12px;background:#adb5bd;left:28%;top:60%;"></div>
+              <div class="db-dot-mark" style="width:13px;height:13px;background:#adb5bd;left:32%;top:55%;"></div>
+              <div class="db-dot-mark" style="width:11px;height:11px;background:#adb5bd;left:22%;top:68%;"></div>
+              <div class="db-dot-mark" style="width:12px;height:12px;background:#adb5bd;left:40%;top:44%;"></div>
+              <div class="db-dot-mark" style="width:10px;height:10px;background:#adb5bd;left:18%;top:72%;"></div>
+              <!-- Trend line -->
+              <svg style="position:absolute;top:0;left:0;width:100%;height:100%;">
+                <line x1="15%" y1="78%" x2="85%" y2="15%" stroke="#57606a" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+              </svg>
+              <div style="position:absolute;bottom:6px;left:8px;font-size:9px;color:#57606a;">← SDoH Index (low) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (high) →</div>
+              <div style="position:absolute;top:6px;left:4px;font-size:9px;color:#57606a;writing-mode:vertical-rl;transform:rotate(180deg);">Outcome %</div>
+            </div>
+            <div class="db-legend">
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#3b82d4;"></div>Grant County</div>
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#adb5bd;"></div>Surrounding Counties</div>
+            </div>
+            <div class="db-caption">Scatter (Sheet 5) · x = SDoH Index · y = Diabetes % · size = population</div>
+          </div>
+
+          <div class="db-cell">
+            <div class="db-cell-title">Grant Rank Summary — Sheet 6</div>
+            <div class="db-bar-row">
+              <div class="db-bar-label">Depression</div>
+              <div class="db-bar-wrap">
+                <div class="db-bar-track"><div class="db-bar-fill" style="width:90%;background:#ef4444;"></div></div>
+              </div>
+              <span style="font-size:9px;color:#57606a;margin-left:3px;">#1 &nbsp;27.0%</span>
+            </div>
+            <div class="db-bar-row">
+              <div class="db-bar-label">Smoking</div>
+              <div class="db-bar-wrap">
+                <div class="db-bar-track"><div class="db-bar-fill" style="width:72%;background:#ef4444;"></div></div>
+              </div>
+              <span style="font-size:9px;color:#57606a;margin-left:3px;">#1 &nbsp;19.7%</span>
+            </div>
+            <div class="db-bar-row">
+              <div class="db-bar-label">Diabetes</div>
+              <div class="db-bar-wrap">
+                <div class="db-bar-track"><div class="db-bar-fill" style="width:60%;background:#ef4444;"></div></div>
+              </div>
+              <span style="font-size:9px;color:#57606a;margin-left:3px;">#2 &nbsp;14.0%</span>
+            </div>
+            <div class="db-bar-row">
+              <div class="db-bar-label">Poverty</div>
+              <div class="db-bar-wrap">
+                <div class="db-bar-track"><div class="db-bar-fill" style="width:58%;background:#ef4444;"></div></div>
+              </div>
+              <span style="font-size:9px;color:#57606a;margin-left:3px;">#2 &nbsp;18.4%</span>
+            </div>
+            <div class="db-caption">Sheet 6 · Grant County indicator ranks · red = above national baseline</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       8. NARRATIVE CONTEXT
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">8 · Narrative &amp; Interpretation Guidance</div>
+    <p style="font-size:13px; margin-bottom:10px;">
+      When presenting this dashboard to Marion Health leadership, anchor the narrative in three findings the data reliably supports:
+    </p>
+    <ol>
+      <li>
+        <strong>Grant County's multi-indicator elevation is structural, not coincidental.</strong>
+        Across 15 independent measures, Grant ranks #1 or #2 in the region on the majority of Health Outcomes and Social Determinants categories. This co-occurrence of elevated poverty, low educational attainment, and high rates of depression and smoking is the defining feature of the SDoH-to-outcome pathway visible in the Sheet 5 scatter.
+      </li>
+      <li>
+        <strong>Surrounding counties share the risk profile at varying intensities.</strong>
+        Blackford County tracks Grant closely on smoking and depression; Miami County leads on opioid death rate. These counties are not just geographic context — they represent inflow risk to Marion Health facilities and shared service-line opportunities (cessation outreach, behavioral health referral, MAT access).
+      </li>
+      <li>
+        <strong>Hypertension is the one indicator where Grant is below the national average.</strong>
+        At 37.4%, Grant's hypertension rate falls below the national crude prevalence of 45.4%. This counterintuitive result (given elevated diabetes and obesity rates) is likely a detection/diagnosis gap rather than a true prevalence difference — it represents a programmatic opportunity for the Healthy Hearts service line rather than a success metric.
+      </li>
+    </ol>
+    <blockquote class="narrative" style="margin-top:14px;">
+      The Sheet 4 heat map is the most defensible single image in this roadmap for an executive audience: nine counties as rows, fifteen health indicators as columns, color intensity proportional to national baseline deviation. A single glance communicates both the breadth of Grant County's burden and the regional context that justifies Marion Health's multi-county service-line strategy.
+      <cite>Design note: present Sheet 4 at the opening of any board or strategy session before drilling into service-line-specific dashboards.</cite>
+    </blockquote>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       9. REFRESH CADENCE
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">9 · Refresh Cadence &amp; Maintenance</div>
+    <table>
+      <thead>
+        <tr><th>Event</th><th>Action Required</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>New Synthea cohort imported (e.g. full 66,295 run)</td>
+          <td>Run <code>python manage.py build_regional_views --refresh</code> — updates <code>cohort_patient_count</code>, <code>avg_sdoh_score</code>, and <code>avg_opioid_score</code> on the Grant County row. Re-extract the Tableau datasource.</td>
+        </tr>
+        <tr>
+          <td>CDC PLACES data updated (annual, typically March)</td>
+          <td>Re-run <code>import_cdc_places</code> then <code>build_regional_views --refresh</code>. All <code>county_value</code>, <code>delta_vs_national</code>, and <code>burden_rank</code> columns will update automatically.</td>
+        </tr>
+        <tr>
+          <td>ACS 5-Year vintage update</td>
+          <td>Re-run <code>import_acs_data</code>, <code>derive_synthea_demographics</code>, then <code>build_regional_views --refresh</code>. SDOH indicator columns in both views refresh.</td>
+        </tr>
+        <tr>
+          <td>National baseline values change (CDC revises crude prevalence)</td>
+          <td>Update the <code>national_ref</code> literal values in the <code>CROSS JOIN LATERAL (VALUES …)</code> block in <code>build_regional_views.py</code> and re-run with <code>--drop</code> to rebuild from scratch.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer">Made with IBM Bob</div>
+
+</div>
+</body>
+</html>

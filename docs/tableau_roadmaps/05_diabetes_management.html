@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau Roadmap — Diabetes Chronic Disease Management | Marion Health 2026-2029</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; color: #1f2328; background: #ffffff; padding: 32px 16px 64px; }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #57606a; margin-bottom: 28px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 12px; background: #e8f0fb; color: #3b82d4; margin-right: 4px; }
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #57606a; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; margin-bottom: 10px; }
+  p { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
+  th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #57606a; padding: 5px 8px; background: #f7f8fa; border: 1px solid #e5e7eb; }
+  td { padding: 5px 8px; border: 1px solid #e5e7eb; vertical-align: top; line-height: 1.5; }
+  tr:nth-child(even) td { background: #fafafa; }
+  code { font-family: "Consolas","SF Mono",monospace; font-size: 12px; background: #f0f2f5; border: 1px solid #e5e7eb; border-radius: 3px; padding: 1px 4px; color: #7c5cd8; }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin-bottom: 7px; font-size: 13px; }
+  ol.steps li b { color: #1f2328; }
+  .rel-block { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 5px; padding: 10px 14px; font-size: 12.5px; font-family: "Consolas","SF Mono",monospace; line-height: 1.8; }
+  .rel-arrow { color: #3b82d4; font-weight: 700; }
+  .narrative { background: #fffef5; border-left: 3px solid #f59e0b; padding: 10px 14px; font-size: 13px; border-radius: 0 4px 4px 0; }
+  .tooltip-box { background: #1f2328; color: #e5e7eb; border-radius: 5px; padding: 10px 14px; font-size: 12px; line-height: 1.7; white-space: pre-line; font-family: "Consolas","SF Mono",monospace; }
+  .tooltip-box .tt-label { color: #93c5fd; font-weight: 700; }
+  .db-layout { border: 1px solid #e5e7eb; border-radius: 5px; overflow: hidden; font-size: 12px; }
+  .db-row { display: flex; border-bottom: 1px solid #e5e7eb; }
+  .db-row:last-child { border-bottom: none; }
+  .db-cell { flex: 1; padding: 8px 10px; background: #f7f8fa; border-right: 1px solid #e5e7eb; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; color: #1f2328; }
+  .db-cell:last-child { border-right: none; }
+  .db-cell.accent { background: #e8f0fb; color: #3b82d4; }
+  .db-cell.filter-bar { background: #f0f2f5; color: #57606a; font-weight: 400; font-style: italic; font-size: 11px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 12px; color: #57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Diabetes Chronic Disease Management</h1>
+<p class="subtitle">Marion Health Implementation Plan 2026–2029 &nbsp;·&nbsp; Tableau Public Roadmap &nbsp;·&nbsp; <span style="color:#3b82d4;font-weight:600">Service Line 5</span></p>
+<span class="badge">Diabetes</span><span class="badge">Educator</span><span class="badge">A1c</span><span class="badge">Insulin</span><span class="badge">Telehealth</span>
+<div style="margin-bottom:28px"></div>
+
+<!-- 1. DATASOURCE -->
+<div class="section">
+  <div class="section-title">1 · Datasource</div>
+  <p>Connect to <code>mv_ip_diabetes_management</code> in PostgreSQL. In Tableau: <em>Connect → PostgreSQL</em>, schema <code>public</code>, view <code>mv_ip_diabetes_management</code>.</p>
+  <p>This view is <strong>patient-level</strong> (one row per diabetic patient — the view pre-filters to patients with any diabetes condition). Use <code>COUNTD([Patient Id])</code> for distinct patient counts. The <code>a1c_severity_tier</code> and <code>diabetes_type</code> columns are computed string labels safe for direct use as Tableau dimensions.</p>
+</div>
+
+<!-- 2. RELATIONSHIPS -->
+<div class="section">
+  <div class="section-title">2 · Relationships</div>
+  <p>Self-contained for the diabetes management dashboard. Optional cross-view join for BH integration tracking:</p>
+  <div class="rel-block">mv_ip_diabetes_management  (patient-level, pre-filtered to diabetic patients)
+
+  Optional:
+  mv_ip_diabetes_management  <span class="rel-arrow">←[patient_id]→</span>  mv_ip_behavioral_health_diabetes
+    (join on patient_id to overlay BH referral status on each diabetes patient)
+    Fields to bring: has_bh_referral, bh_encounter_count, has_depression_anxiety</div>
+</div>
+
+<!-- 3. CALCULATED FIELDS -->
+<div class="section">
+  <div class="section-title">3 · Tableau Calculated Fields</div>
+  <table>
+    <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>Educator Engagement Rate</code></td><td><code>COUNTD(IF [Educator Encounter Count] > 0 THEN [Patient Id] END) / COUNTD([Patient Id])</code></td><td>Primary KPI — % of diabetic patients with ≥1 diabetes educator encounter; must increase 5%/year</td></tr>
+      <tr><td><code>Referral Gap %</code></td><td><code>COUNTD(IF [Referral Gap Flag] THEN [Patient Id] END) / COUNTD([Patient Id])</code></td><td>Share of diabetic patients who have never seen an educator — outreach priority list</td></tr>
+      <tr><td><code>Insulin Teaching Need</code></td><td><code>COUNTD(IF [On Insulin] AND [Educator Encounter Count] = 0 THEN [Patient Id] END)</code></td><td>Absolute count of insulin patients needing educator engagement — inpatient safety metric</td></tr>
+      <tr><td><code>Year 1 Educator Target</code></td><td><code>[Educator Engagement Rate] * 1.05</code></td><td>5% increase benchmark — displayed as a reference line on Sheet 2</td></tr>
+      <tr><td><code>Year 2 Educator Target</code></td><td><code>[Educator Engagement Rate] * 1.1025</code></td><td>Compounded 5% × 2 target</td></tr>
+      <tr><td><code>Year 3 Educator Target</code></td><td><code>[Educator Engagement Rate] * 1.157625</code></td><td>Compounded 5% × 3 target</td></tr>
+      <tr><td><code>Telehealth Population</code></td><td><code>COUNTD(IF [Telehealth Eligible] THEN [Patient Id] END)</code></td><td>Patients with transportation barrier — telehealth video education program target cohort</td></tr>
+      <tr><td><code>Net Patient Cost</code></td><td><code>SUM([Total Claim Cost]) - SUM([Total Payer Coverage])</code></td><td>Out-of-pocket burden per patient; severity-tier breakdown informs pharmacy partnership planning</td></tr>
+      <tr><td><code>A1c Tier Rank</code></td><td><code>CASE [A1C Severity Tier] WHEN "High (>10 proxy)" THEN 1 WHEN "Uncontrolled (8–10 proxy)" THEN 2 WHEN "Controlled (<8 proxy)" THEN 3 ELSE 4 END</code></td><td>Numeric sort key for proper tier ordering on axes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 4. WORKSHEET ASSEMBLY -->
+<div class="section">
+  <div class="section-title">4 · Worksheet Assembly Steps</div>
+  <ol class="steps">
+    <li><b>Sheet 1 — A1c Severity Tier Distribution:</b> Bar chart. Rows = <code>A1c Severity Tier</code> (sorted by <code>A1c Tier Rank</code>), Cols = <code>COUNTD(Patient Id)</code>. Color: High >10 = red (#ef4444), Uncontrolled 8–10 = amber (#f59e0b), Controlled = green (#22c55e), No Active = grey. Label = patient count and percentage of total. This establishes the Year 1 population baseline.</li>
+    <li><b>Sheet 2 — Educator Engagement Rate by City/County:</b> Rows = <code>County</code> then <code>City</code>, Cols = <code>Educator Engagement Rate</code>. Bar chart, sorted descending. Add three reference lines: <code>Year 1 Target</code> (dashed blue), <code>Year 2 Target</code> (dashed amber), <code>Year 3 Target</code> (dashed green). Color bars by <code>A1c Severity Tier</code> of majority patient. This is the central annual progress tracker.</li>
+    <li><b>Sheet 3 — Referral Gap by Diabetes Type:</b> Cols = <code>Diabetes Type</code>, Rows = dual axis: <code>COUNTD(IF Referral Gap Flag THEN Patient Id END)</code> (bar, red) and <code>COUNTD(IF NOT Referral Gap Flag THEN Patient Id END)</code> (bar, blue). Stacked. Label = <code>Referral Gap %</code>. Segmented by <code>Telehealth Eligible</code> for transport-barrier sub-group identification.</li>
+    <li><b>Sheet 4 — Insulin Teaching Need Matrix:</b> Rows = <code>A1c Severity Tier</code>, Cols = <code>On Insulin</code> (True / False). Mark type = Square. Size = <code>COUNTD(Patient Id)</code>. Color = <code>Educator Engagement Rate</code> (red = low engagement, green = high). This highlights where insulin patients are concentrated without educator contact.</li>
+    <li><b>Sheet 5 — Telehealth Eligibility by County:</b> Cols = <code>County</code>, Rows = stacked bar: <code>Telehealth Population</code> (blue) vs non-eligible count. Add <code>AVG(Sdoh No Vehicle)</code> as a label. Color intensity = <code>sdoh_no_vehicle</code> average. Identifies rural sub-populations for video-based education deployment.</li>
+    <li><b>Sheet 6 — Cost Burden by Severity Tier:</b> Rows = <code>A1c Severity Tier</code> (sorted by tier rank), Cols = <code>AVG(Net Patient Cost)</code>. Bar chart. Color = <code>Payer Ownership</code> (GOVERNMENT = teal, PRIVATE = slate). Add error bars (standard deviation). This demonstrates financial pressure correlation with severity and informs pharmacy discharge assistance priority.</li>
+  </ol>
+</div>
+
+<!-- 5. TOOLTIPS -->
+<div class="section">
+  <div class="section-title">5 · Tooltips</div>
+  <p style="font-size:12px;color:#57606a;margin-bottom:6px">Sheet 2 — Educator Engagement Rate by City</p>
+  <div class="tooltip-box"><span class="tt-label">City:</span> &lt;City&gt;  |  County: &lt;County&gt;
+<span class="tt-label">Total Diabetic Patients:</span> &lt;COUNTD(Patient Id)&gt;
+<span class="tt-label">Educator Engagement Rate:</span> &lt;Educator Engagement Rate&gt;
+<span class="tt-label">Year 1 Target:</span> &lt;Year 1 Educator Target&gt;
+<span class="tt-label">Referral Gap Count:</span> &lt;COUNTD(IF Referral Gap Flag THEN Patient Id END)&gt;
+<span class="tt-label">Insulin Teaching Need:</span> &lt;Insulin Teaching Need&gt;
+<span class="tt-label">Telehealth Eligible:</span> &lt;Telehealth Population&gt;</div>
+  <p style="font-size:12px;color:#57606a;margin: 10px 0 6px">Sheet 3 — Referral Gap by Diabetes Type</p>
+  <div class="tooltip-box"><span class="tt-label">Diabetes Type:</span> &lt;Diabetes Type&gt;
+<span class="tt-label">Total Patients:</span> &lt;COUNTD(Patient Id)&gt;
+<span class="tt-label">Referral Gap (no educator):</span> &lt;COUNTD(IF Referral Gap Flag THEN Patient Id END)&gt;
+<span class="tt-label">Referral Gap %:</span> &lt;Referral Gap %&gt;
+<span class="tt-label">On Insulin:</span> &lt;COUNTD(IF On Insulin THEN Patient Id END)&gt;
+<span class="tt-label">Telehealth Eligible:</span> &lt;Telehealth Population&gt;
+<span class="tt-label">Avg SDoH Score:</span> &lt;AVG(Sdoh Score)&gt;</div>
+</div>
+
+<!-- 6. NARRATIVE -->
+<div class="section">
+  <div class="section-title">6 · Narrative</div>
+  <div class="narrative">Grant County's diabetes rate of 14.0% — 1.59× the national average — combined with obesity rates 1.32× above baseline means a substantial share of the diabetic cohort meets the "high A1c proxy" multi-morbidity profile that drives the Implementation Plan's 5%-per-year educator engagement target. The referral gap analysis identifies the patients with active diabetes who have never had an educator encounter, providing the outreach call list for Years 1–3; the telehealth eligibility flag specifically addresses the transportation barrier that blocks rural Marion, Gas City, and Fairmount patients from in-person diabetes education classes. Cost burden stratification by severity tier quantifies the pharmacoeconomic case for discharge medication assistance through the outpatient pharmacy partnership.</div>
+</div>
+
+<!-- 7. DASHBOARD ASSEMBLY -->
+<div class="section">
+  <div class="section-title">7 · Dashboard Assembly</div>
+  <div class="db-layout">
+    <div class="db-row"><div class="db-cell filter-bar" style="flex:1">FILTERS: County · Diabetes Type · A1c Severity Tier · Payer Ownership · Telehealth Eligible · Gender</div></div>
+    <div class="db-row">
+      <div class="db-cell accent" style="flex:1">KPI: Diabetic Patients</div>
+      <div class="db-cell accent" style="flex:1">KPI: Educator Rate</div>
+      <div class="db-cell accent" style="flex:1">KPI: Referral Gap %</div>
+      <div class="db-cell accent" style="flex:1">KPI: Insulin Teaching Need</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:1">A1c Tier Distribution (Bar)</div>
+      <div class="db-cell" style="flex:2">Educator Engagement Rate by City (Bar + Year 1/2/3 targets)</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:1.5">Referral Gap by Diabetes Type</div>
+      <div class="db-cell" style="flex:1">Insulin Teaching Matrix</div>
+      <div class="db-cell" style="flex:0.5">Telehealth by County</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:3">Cost Burden by Severity Tier (full width)</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:#57606a;margin-top:8px">Size: 1200 × 1000 px. Filter action: selecting a tier on Sheet 1 filters Sheets 2, 3, 4, 6. All data is synthetic (Synthea-generated).</p>
+</div>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

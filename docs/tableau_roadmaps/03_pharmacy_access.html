@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau Roadmap — Outpatient Pharmacy / 340B Access | Marion Health 2026-2029</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; color: #1f2328; background: #ffffff; padding: 32px 16px 64px; }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #57606a; margin-bottom: 28px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 12px; background: #e8f0fb; color: #3b82d4; margin-right: 4px; }
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #57606a; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; margin-bottom: 10px; }
+  p { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
+  th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #57606a; padding: 5px 8px; background: #f7f8fa; border: 1px solid #e5e7eb; }
+  td { padding: 5px 8px; border: 1px solid #e5e7eb; vertical-align: top; line-height: 1.5; }
+  tr:nth-child(even) td { background: #fafafa; }
+  code { font-family: "Consolas","SF Mono",monospace; font-size: 12px; background: #f0f2f5; border: 1px solid #e5e7eb; border-radius: 3px; padding: 1px 4px; color: #7c5cd8; }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin-bottom: 7px; font-size: 13px; }
+  ol.steps li b { color: #1f2328; }
+  .rel-block { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 5px; padding: 10px 14px; font-size: 12.5px; font-family: "Consolas","SF Mono",monospace; line-height: 1.8; }
+  .rel-arrow { color: #3b82d4; font-weight: 700; }
+  .narrative { background: #fffef5; border-left: 3px solid #f59e0b; padding: 10px 14px; font-size: 13px; border-radius: 0 4px 4px 0; }
+  .tooltip-box { background: #1f2328; color: #e5e7eb; border-radius: 5px; padding: 10px 14px; font-size: 12px; line-height: 1.7; white-space: pre-line; font-family: "Consolas","SF Mono",monospace; }
+  .tooltip-box .tt-label { color: #93c5fd; font-weight: 700; }
+  .db-layout { border: 1px solid #e5e7eb; border-radius: 5px; overflow: hidden; font-size: 12px; }
+  .db-row { display: flex; border-bottom: 1px solid #e5e7eb; }
+  .db-row:last-child { border-bottom: none; }
+  .db-cell { flex: 1; padding: 8px 10px; background: #f7f8fa; border-right: 1px solid #e5e7eb; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; color: #1f2328; }
+  .db-cell:last-child { border-right: none; }
+  .db-cell.accent { background: #e8f0fb; color: #3b82d4; }
+  .db-cell.filter-bar { background: #f0f2f5; color: #57606a; font-weight: 400; font-style: italic; font-size: 11px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 12px; color: #57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Outpatient Pharmacy / 340B Access</h1>
+<p class="subtitle">Marion Health Implementation Plan 2026–2029 &nbsp;·&nbsp; Tableau Public Roadmap &nbsp;·&nbsp; <span style="color:#3b82d4;font-weight:600">Service Line 3</span></p>
+<span class="badge">Pharmacy</span><span class="badge">340B</span><span class="badge">Naloxone</span><span class="badge">MAT</span><span class="badge">Uninsured</span>
+<div style="margin-bottom:28px"></div>
+
+<!-- 1. DATASOURCE -->
+<div class="section">
+  <div class="section-title">1 · Datasource</div>
+  <p>Connect to <code>mv_ip_pharmacy_access</code> in PostgreSQL. In Tableau: <em>Connect → PostgreSQL</em>, schema <code>public</code>, view <code>mv_ip_pharmacy_access</code>.</p>
+  <p>This view is <strong>pre-aggregated</strong> at the (payer × county × city × gender × race × age_decade) grain. Use <code>SUM()</code> for all count measures. Do not use <code>COUNTD()</code> — patient and prescription counts are already summed. The 340B eligibility logic (<code>eligible_340b_encounter_n</code>) is embedded in the view definition and proxied from government-payer + outpatient + poverty-rate criteria.</p>
+</div>
+
+<!-- 2. RELATIONSHIPS -->
+<div class="section">
+  <div class="section-title">2 · Relationships</div>
+  <p>Self-contained — no additional joins required for the core dashboard.</p>
+  <div class="rel-block">mv_ip_pharmacy_access  (pre-aggregated, self-contained)
+
+  Optional cross-view relationships:
+  mv_ip_pharmacy_access  <span class="rel-arrow">←[county, city]→</span>  mv_ip_tobacco_cessation
+    (overlay smoking cessation Rx demand with tobacco prevalence)
+
+  mv_ip_pharmacy_access  <span class="rel-arrow">←[county]→</span>  mv_ip_cardiovascular_hypertension
+    (overlay antihypertensive Rx with HTN patient volume)</div>
+</div>
+
+<!-- 3. CALCULATED FIELDS -->
+<div class="section">
+  <div class="section-title">3 · Tableau Calculated Fields</div>
+  <table>
+    <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>Uninsured Rx Share</code></td><td><code>SUM([Uninsured Rx Count]) / NULLIF(SUM([Total Prescriptions]), 0)</code></td><td>Proportion of all Rx dispensed to uninsured patients — 340B need baseline</td></tr>
+      <tr><td><code>MAT Coverage Rate</code></td><td><code>SUM([Mat Patient N]) / NULLIF(SUM([Mat Patient N]) + SUM([Opioid No Mat N]), 0)</code></td><td>Share of opioid patients with MAT access; complement = unmet MAT need</td></tr>
+      <tr><td><code>Naloxone Penetration</code></td><td><code>SUM([Naloxone Patient N]) / NULLIF(SUM([Patient Count]), 0)</code></td><td>Community naloxone access rate — low-cost OTC program effectiveness</td></tr>
+      <tr><td><code>Out-of-Pocket Rx Cost</code></td><td><code>SUM([Total Rx Cost]) - SUM([Total Rx Payer Coverage])</code></td><td>Patient-borne pharmacy cost; drives patient assistance program enrollment need</td></tr>
+      <tr><td><code>Patient Assistance Need</code></td><td><code>SUM([Uninsured Patient N]) / NULLIF(SUM([Patient Count]), 0)</code></td><td>Income-based program eligibility proxy (uninsured = likely income-eligible)</td></tr>
+      <tr><td><code>340B Density</code></td><td><code>SUM([Eligible 340B Encounter N]) / NULLIF(SUM([Patient Count]), 0)</code></td><td>340B-eligible encounter concentration per demographic cell</td></tr>
+      <tr><td><code>Readmission Rate</code></td><td><code>SUM([Readmission Proxy N]) / NULLIF(SUM([Patient Count]), 0)</code></td><td>30-day same-condition readmission proxy — bedside delivery program impact measure</td></tr>
+      <tr><td><code>Unmet MAT Count</code></td><td><code>SUM([Opioid No Mat N])</code></td><td>Absolute count of opioid patients without MAT — IOP program sizing input</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 4. WORKSHEET ASSEMBLY -->
+<div class="section">
+  <div class="section-title">4 · Worksheet Assembly Steps</div>
+  <ol class="steps">
+    <li><b>Sheet 1 — Uninsured vs Insured Rx Volume by County:</b> Cols = <code>County</code>, Rows = stacked <code>SUM(Uninsured Rx Count)</code> (red) + <code>SUM(Total Prescriptions) - SUM(Uninsured Rx Count)</code> (blue). Add <code>Uninsured Rx Share</code> as a label on the red segment. Sort by total Rx descending. This establishes the 340B and patient assistance program baseline volume.</li>
+    <li><b>Sheet 2 — MAT Access Funnel:</b> Three horizontal bars using <code>SUM</code>: (1) <code>SUM(opioid_no_mat_n) + SUM(mat_patient_n)</code> = total opioid patients, (2) <code>SUM(mat_patient_n)</code> = on MAT, (3) <code>SUM(opioid_no_mat_n)</code> = unmet need. Color: on MAT = green (#22c55e), unmet = red (#ef4444). Add <code>MAT Coverage Rate</code> label. Filter to county level for granularity.</li>
+    <li><b>Sheet 3 — Naloxone Dispensing by County/City:</b> Rows = <code>County</code> then <code>City</code>, Cols = <code>SUM(Naloxone Rx Count)</code>. Bar chart sorted descending. Color = <code>AVG(Avg Poverty Rate)</code> on a sequential gradient (light = low poverty, dark = high poverty). Label = <code>Naloxone Penetration</code>. Highlights communities where low-cost OTC naloxone program should focus.</li>
+    <li><b>Sheet 4 — 340B Eligible Encounter Density by Payer Type:</b> Rows = <code>Payer Ownership</code>, Cols = <code>SUM(Eligible 340B Encounter N)</code>. Bar chart, color = <code>Payer Ownership</code> (GOVERNMENT = blue, PRIVATE = grey). Add a reference line at the overall average density. Label = <code>340B Density</code>. Supports provider enrollment prioritization for the 340B program.</li>
+    <li><b>Sheet 5 — Readmission Rate Heatmap by County × Payer:</b> Rows = <code>County</code>, Cols = <code>Payer Ownership</code>. Color = <code>Readmission Rate</code> (white = 0%, dark red = high). Label = raw <code>SUM(Readmission Proxy N)</code> count. This measures bedside medication delivery program impact: Year 3 target is a visible reduction in red cells after program launch.</li>
+  </ol>
+</div>
+
+<!-- 5. TOOLTIPS -->
+<div class="section">
+  <div class="section-title">5 · Tooltips</div>
+  <p style="font-size:12px;color:#57606a;margin-bottom:6px">Sheet 1 — Uninsured Rx by County</p>
+  <div class="tooltip-box"><span class="tt-label">County:</span> &lt;County&gt;  |  City: &lt;City&gt;
+<span class="tt-label">Total Patients:</span> &lt;SUM(Patient Count)&gt;
+<span class="tt-label">Total Prescriptions:</span> &lt;SUM(Total Prescriptions)&gt;
+<span class="tt-label">Uninsured Rx Count:</span> &lt;SUM(Uninsured Rx Count)&gt;
+<span class="tt-label">Uninsured Rx Share:</span> &lt;Uninsured Rx Share&gt;
+<span class="tt-label">340B Eligible Encounters:</span> &lt;SUM(Eligible 340B Encounter N)&gt;
+<span class="tt-label">Patient Assistance Need:</span> &lt;Patient Assistance Need&gt;</div>
+  <p style="font-size:12px;color:#57606a;margin: 10px 0 6px">Sheet 3 — Naloxone Dispensing</p>
+  <div class="tooltip-box"><span class="tt-label">City:</span> &lt;City&gt;  |  County: &lt;County&gt;
+<span class="tt-label">Naloxone Rx Count:</span> &lt;SUM(Naloxone Rx Count)&gt;
+<span class="tt-label">Naloxone Patient Count:</span> &lt;SUM(Naloxone Patient N)&gt;
+<span class="tt-label">Naloxone Penetration:</span> &lt;Naloxone Penetration&gt;
+<span class="tt-label">Opioid Patients (No MAT):</span> &lt;Unmet MAT Count&gt;
+<span class="tt-label">Avg Poverty Rate:</span> &lt;AVG(Avg Poverty Rate)&gt;</div>
+</div>
+
+<!-- 6. NARRATIVE -->
+<div class="section">
+  <div class="section-title">6 · Narrative</div>
+  <div class="narrative">Grant County's block-group average uninsured rate and elevated opioid risk profile (49 patients scoring ≥50 on the opioid risk scale) create a direct need for the 340B drug pricing program and community naloxone access that Marion Health's outpatient pharmacy is positioned to fill. The MAT access funnel quantifies the gap between opioid-condition patients and those currently receiving buprenorphine, methadone, or naltrexone — the unmet count is the primary sizing input for IOP program planning. Year 3 bedside medication delivery program impact will be measured by the reduction in the 30-day same-condition readmission proxy, visible as a declining heatmap intensity over time.</div>
+</div>
+
+<!-- 7. DASHBOARD ASSEMBLY -->
+<div class="section">
+  <div class="section-title">7 · Dashboard Assembly</div>
+  <div class="db-layout">
+    <div class="db-row"><div class="db-cell filter-bar" style="flex:1">FILTERS: County · Payer Ownership · Age Decade · Gender · Race</div></div>
+    <div class="db-row">
+      <div class="db-cell accent" style="flex:1">KPI: Uninsured Rx Share</div>
+      <div class="db-cell accent" style="flex:1">KPI: MAT Coverage Rate</div>
+      <div class="db-cell accent" style="flex:1">KPI: Naloxone Dispensed</div>
+      <div class="db-cell accent" style="flex:1">KPI: 340B Encounters</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:1.8">Uninsured vs Insured Rx Volume (Stacked Bar)</div>
+      <div class="db-cell" style="flex:1.2">MAT Access Funnel</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:1.2">Naloxone Dispensing by City (Bar)</div>
+      <div class="db-cell" style="flex:0.9">340B Density by Payer</div>
+      <div class="db-cell" style="flex:0.9">Readmission Heatmap</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:#57606a;margin-top:8px">Size: 1200 × 900 px. Filter action: clicking a county on Sheet 1 filters Sheets 3, 4, 5. All data is synthetic (Synthea-generated).</p>
+</div>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

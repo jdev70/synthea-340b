@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau Roadmap — Behavioral Health / Diabetes | Marion Health 2026-2029</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; color: #1f2328; background: #ffffff; padding: 32px 16px 64px; }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #57606a; margin-bottom: 28px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 12px; background: #e8f0fb; color: #3b82d4; margin-right: 4px; }
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #57606a; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; margin-bottom: 10px; }
+  p { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
+  th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #57606a; padding: 5px 8px; background: #f7f8fa; border: 1px solid #e5e7eb; }
+  td { padding: 5px 8px; border: 1px solid #e5e7eb; vertical-align: top; line-height: 1.5; }
+  tr:nth-child(even) td { background: #fafafa; }
+  code { font-family: "Consolas","SF Mono",monospace; font-size: 12px; background: #f0f2f5; border: 1px solid #e5e7eb; border-radius: 3px; padding: 1px 4px; color: #7c5cd8; }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin-bottom: 7px; font-size: 13px; }
+  ol.steps li b { color: #1f2328; }
+  .rel-block { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 5px; padding: 10px 14px; font-size: 12.5px; font-family: "Consolas","SF Mono",monospace; line-height: 1.8; }
+  .rel-arrow { color: #3b82d4; font-weight: 700; }
+  .narrative { background: #fffef5; border-left: 3px solid #f59e0b; padding: 10px 14px; font-size: 13px; border-radius: 0 4px 4px 0; }
+  .tooltip-box { background: #1f2328; color: #e5e7eb; border-radius: 5px; padding: 10px 14px; font-size: 12px; line-height: 1.7; white-space: pre-line; font-family: "Consolas","SF Mono",monospace; }
+  .tooltip-box .tt-label { color: #93c5fd; font-weight: 700; }
+  .db-layout { border: 1px solid #e5e7eb; border-radius: 5px; overflow: hidden; font-size: 12px; }
+  .db-row { display: flex; border-bottom: 1px solid #e5e7eb; }
+  .db-row:last-child { border-bottom: none; }
+  .db-cell { flex: 1; padding: 8px 10px; background: #f7f8fa; border-right: 1px solid #e5e7eb; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; color: #1f2328; }
+  .db-cell:last-child { border-right: none; }
+  .db-cell.accent { background: #e8f0fb; color: #3b82d4; }
+  .db-cell.filter-bar { background: #f0f2f5; color: #57606a; font-weight: 400; font-style: italic; font-size: 11px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 12px; color: #57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Behavioral Health / Diabetes</h1>
+<p class="subtitle">Marion Health Implementation Plan 2026–2029 &nbsp;·&nbsp; Tableau Public Roadmap &nbsp;·&nbsp; <span style="color:#3b82d4;font-weight:600">Service Line 1</span></p>
+<span class="badge">Behavioral Health</span><span class="badge">Diabetes</span><span class="badge">IOP</span><span class="badge">Weight Mgmt</span>
+<div style="margin-bottom:28px"></div>
+
+<!-- 1. DATASOURCE -->
+<div class="section">
+  <div class="section-title">1 · Datasource</div>
+  <p>Connect to the PostgreSQL materialized view <code>mv_ip_behavioral_health_diabetes</code>.</p>
+  <p>In Tableau Desktop / Public: <em>Connect → To a Server → PostgreSQL</em>. Enter server, port 5432, database <code>marion_health</code>, schema <code>public</code>, table/view <code>mv_ip_behavioral_health_diabetes</code>.</p>
+  <p>This view is <strong>patient-level</strong> (one row per patient). All boolean and count fields are pre-computed. No aggregation is required at connection time — use <code>COUNTD([Patient Id])</code> in Tableau for distinct patient counts.</p>
+</div>
+
+<!-- 2. RELATIONSHIPS -->
+<div class="section">
+  <div class="section-title">2 · Relationships</div>
+  <p>No joins are required for the core dashboard. The view is self-contained.</p>
+  <p>Optional spatial join: export <code>geography_blockgroup</code> polygons to GeoJSON and relate on <code>block_group_geoid = GEOID</code> for a choropleth map of BH referral rates by block group.</p>
+  <div class="rel-block">mv_ip_behavioral_health_diabetes
+  (patient-level, self-contained)
+
+  Optional:
+  mv_ip_behavioral_health_diabetes  <span class="rel-arrow">←[block_group_geoid = GEOID]→</span>  blockgroup_polygons.geojson
+  mv_ip_behavioral_health_diabetes  <span class="rel-arrow">←[patient_id]→</span>  mv_ip_diabetes_management
+    (cross-reference BH referral status with diabetes severity tier)</div>
+</div>
+
+<!-- 3. CALCULATED FIELDS -->
+<div class="section">
+  <div class="section-title">3 · Tableau Calculated Fields</div>
+  <table>
+    <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>BH Referral Rate</code></td><td><code>COUNTD(IF [Has Bh Referral] THEN [Patient Id] END) / COUNTD([Patient Id])</code></td><td>% of cohort with ≥1 behavioral health encounter — Year 1 baseline KPI</td></tr>
+      <tr><td><code>High A1c Proxy %</code></td><td><code>COUNTD(IF [High A1c Proxy] THEN [Patient Id] END) / COUNTD([Patient Id])</code></td><td>Share of patients meeting high-A1c equivalent (diabetes + obesity, multi-morbidity signal)</td></tr>
+      <tr><td><code>Multi-Morbidity Flag</code></td><td><code>[Has Diabetes] AND ([Has Depression Anxiety] OR [Has Obesity] OR [Has Smoking Copd])</code></td><td>Boolean — true when diabetes co-occurs with BH-relevant condition; drives BH referral need</td></tr>
+      <tr><td><code>Days Since Last BH</code></td><td><code>DATEDIFF('day', MAX([Last Bh Encounter]), TODAY())</code></td><td>Recency of last BH visit — identifies patients who have lapsed from care</td></tr>
+      <tr><td><code>IOP Candidate</code></td><td><code>[Has Opioid Condition] AND NOT [Has Mat Medication]</code></td><td>Flags patients with opioid conditions and no current MAT — primary IOP program need signal</td></tr>
+      <tr><td><code>SDoH Risk Band</code></td><td><code>IF [Sdoh Score] >= 50 THEN "High" ELSEIF [Sdoh Score] >= 25 THEN "Medium" ELSE "Low" END</code></td><td>Risk tier for color-coding and filter segmentation</td></tr>
+      <tr><td><code>BH + High A1c Priority</code></td><td><code>[High A1c Proxy] AND NOT [Has Bh Referral]</code></td><td>Identifies patients with highest BH need who have not yet been referred — Year 1 outreach list</td></tr>
+      <tr><td><code>Weight Mgmt BH Need</code></td><td><code>[Has Obesity] AND NOT [Has Bh Referral]</code></td><td>Obesity patients with no BH encounter — Resident Weight Management Program referral gap</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 4. WORKSHEET ASSEMBLY -->
+<div class="section">
+  <div class="section-title">4 · Worksheet Assembly Steps</div>
+  <ol class="steps">
+    <li><b>Sheet 1 — A1c Severity Tier Distribution:</b> Rows = <code>High A1c Proxy</code> (TRUE / FALSE as dimension), Cols = <code>COUNTD(Patient Id)</code>. Bar chart. Color = <code>Has Bh Referral</code> (referred = blue, not referred = red). Label = patient count. Filters: <code>Has Diabetes = TRUE</code>. Add annotation: "High A1c Proxy = Diabetes + Obesity multi-morbidity signal."</li>
+    <li><b>Sheet 2 — BH Referral Rate by Facility:</b> Rows = <code>Primary Facility</code> (sort by BH Referral Rate desc), Cols = <code>BH Referral Rate</code>. Bar chart. Add a reference line showing the Year 1 baseline average across all facilities. Color = <code>Facility Encounter Count</code> gradient. Filter to facilities with ≥5 patients.</li>
+    <li><b>Sheet 3 — Multi-Morbidity Breakdown:</b> Stacked bar per county or city. Segments: diabetes-only (baseline), + depression/anxiety, + obesity, + smoking/COPD, + opioid. Use calculated set or separate boolean measures on Cols. Color by co-morbidity type (custom palette). This reveals which BH referral driver is most prevalent per geography.</li>
+    <li><b>Sheet 4 — IOP Candidate Funnel:</b> Three-bar "funnel" using horizontal bars: (1) All patients with opioid condition, (2) Subset on MAT medication, (3) IOP Candidates (opioid + no MAT). Use <code>COUNTD(IF ... THEN [Patient Id] END)</code> for each bar. Color: green = on MAT, red = IOP candidate. Add % labels. This visualizes the unmet IOP need.</li>
+    <li><b>Sheet 5 — SDoH vs BH Referral Scatter:</b> Cols = <code>AVG([Sdoh Score])</code>, Rows = <code>AVG([Bh Encounter Count])</code>. Detail = <code>Patient Id</code>. Color = <code>High A1c Proxy</code>. Size = constant. Add trend line. Quadrant reference lines at SDoH score = 25 and BH encounters = 1. Top-left quadrant (high SDoH, no BH visits) = priority outreach.</li>
+  </ol>
+</div>
+
+<!-- 5. TOOLTIPS -->
+<div class="section">
+  <div class="section-title">5 · Tooltips</div>
+  <p style="font-size:12px;color:#57606a;margin-bottom:6px">Sheet 2 — BH Referral Rate by Facility</p>
+  <div class="tooltip-box"><span class="tt-label">Facility:</span> &lt;Primary Facility&gt;
+<span class="tt-label">Diabetic Patients:</span> &lt;COUNTD(IF Has Diabetes THEN Patient Id END)&gt;
+<span class="tt-label">BH Referral Rate:</span> &lt;BH Referral Rate&gt;
+<span class="tt-label">High A1c Proxy Count:</span> &lt;COUNTD(IF High A1c Proxy THEN Patient Id END)&gt;
+<span class="tt-label">BH + High A1c Unmet:</span> &lt;COUNTD(IF BH + High A1c Priority THEN Patient Id END)&gt;
+<span class="tt-label">IOP Candidates:</span> &lt;COUNTD(IF IOP Candidate THEN Patient Id END)&gt;</div>
+  <p style="font-size:12px;color:#57606a;margin: 10px 0 6px">Sheet 5 — SDoH vs BH Scatter</p>
+  <div class="tooltip-box"><span class="tt-label">Patient ID:</span> &lt;Patient Id&gt;
+<span class="tt-label">City:</span> &lt;City&gt;  |  County: &lt;County&gt;
+<span class="tt-label">SDoH Score:</span> &lt;Sdoh Score&gt; (&lt;SDoH Risk Band&gt;)
+<span class="tt-label">BH Encounters:</span> &lt;Bh Encounter Count&gt;
+<span class="tt-label">High A1c Proxy:</span> &lt;High A1c Proxy&gt;
+<span class="tt-label">Multi-Morbidity:</span> &lt;Multi-Morbidity Flag&gt;
+<span class="tt-label">Payer:</span> &lt;Current Payer&gt;</div>
+</div>
+
+<!-- 6. NARRATIVE -->
+<div class="section">
+  <div class="section-title">6 · Narrative</div>
+  <div class="narrative">Grant County's diabetes rate of 14.0% — 1.59× the national average per CDC PLACES — is compounded by one of Indiana's highest depression rates (27.0%, 2× national), making behavioral health integration an urgent clinical priority. This dashboard establishes the Year 1 baseline of diabetic patients with a high-A1c proxy at Family Medicine Center – Northwood, tracks behavioral health referral penetration, and quantifies the IOP candidate pool for substance use program planning. As BH staffing expands in Years 2–3, the referral rate trend line provides the measurable evidence base for funding decisions and therapist hiring justification.</div>
+</div>
+
+<!-- 7. DASHBOARD ASSEMBLY -->
+<div class="section">
+  <div class="section-title">7 · Dashboard Assembly</div>
+  <div class="db-layout">
+    <div class="db-row"><div class="db-cell filter-bar" style="flex:1">FILTERS: County · City · Has Diabetes · SDoH Risk Band · Primary Facility · Payer Ownership</div></div>
+    <div class="db-row">
+      <div class="db-cell accent" style="flex:1">KPI: Diabetic Patients</div>
+      <div class="db-cell accent" style="flex:1">KPI: BH Referral Rate</div>
+      <div class="db-cell accent" style="flex:1">KPI: High A1c Proxy %</div>
+      <div class="db-cell accent" style="flex:1">KPI: IOP Candidates</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:1.4">A1c Tier Distribution (Bar)</div>
+      <div class="db-cell" style="flex:1.6">BH Referral Rate by Facility (Bar + baseline ref line)</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:1.5">Multi-Morbidity Stacked Bar</div>
+      <div class="db-cell" style="flex:0.8">IOP Candidate Funnel</div>
+      <div class="db-cell" style="flex:0.7">SDoH vs BH Scatter</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:#57606a;margin-top:8px">Size: 1200 × 900 px, tiled layout. Filter action: clicking a bar on Sheet 2 filters Sheets 1, 3, 4, 5. All data is synthetic (Synthea-generated).</p>
+</div>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau Roadmap — Maternal Child / Great Beginnings | Marion Health 2026-2029</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; color: #1f2328; background: #ffffff; padding: 32px 16px 64px; }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #57606a; margin-bottom: 28px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 12px; background: #e8f0fb; color: #3b82d4; margin-right: 4px; }
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #57606a; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; margin-bottom: 10px; }
+  p { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
+  th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #57606a; padding: 5px 8px; background: #f7f8fa; border: 1px solid #e5e7eb; }
+  td { padding: 5px 8px; border: 1px solid #e5e7eb; vertical-align: top; line-height: 1.5; }
+  tr:nth-child(even) td { background: #fafafa; }
+  code { font-family: "Consolas","SF Mono",monospace; font-size: 12px; background: #f0f2f5; border: 1px solid #e5e7eb; border-radius: 3px; padding: 1px 4px; color: #7c5cd8; }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin-bottom: 7px; font-size: 13px; }
+  ol.steps li b { color: #1f2328; }
+  .rel-block { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 5px; padding: 10px 14px; font-size: 12.5px; font-family: "Consolas","SF Mono",monospace; line-height: 1.8; }
+  .rel-arrow { color: #3b82d4; font-weight: 700; }
+  .narrative { background: #fffef5; border-left: 3px solid #f59e0b; padding: 10px 14px; font-size: 13px; border-radius: 0 4px 4px 0; }
+  .tooltip-box { background: #1f2328; color: #e5e7eb; border-radius: 5px; padding: 10px 14px; font-size: 12px; line-height: 1.7; white-space: pre-line; font-family: "Consolas","SF Mono",monospace; }
+  .tooltip-box .tt-label { color: #93c5fd; font-weight: 700; }
+  .db-layout { border: 1px solid #e5e7eb; border-radius: 5px; overflow: hidden; font-size: 12px; }
+  .db-row { display: flex; border-bottom: 1px solid #e5e7eb; }
+  .db-row:last-child { border-bottom: none; }
+  .db-cell { flex: 1; padding: 8px 10px; background: #f7f8fa; border-right: 1px solid #e5e7eb; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; color: #1f2328; }
+  .db-cell:last-child { border-right: none; }
+  .db-cell.accent { background: #e8f0fb; color: #3b82d4; }
+  .db-cell.filter-bar { background: #f0f2f5; color: #57606a; font-weight: 400; font-style: italic; font-size: 11px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 12px; color: #57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Maternal Child / Great Beginnings</h1>
+<p class="subtitle">Marion Health Implementation Plan 2026–2029 &nbsp;·&nbsp; Tableau Public Roadmap &nbsp;·&nbsp; <span style="color:#3b82d4;font-weight:600">Service Line 6</span></p>
+<span class="badge">Maternal Health</span><span class="badge">RPM</span><span class="badge">Prenatal</span><span class="badge">Equity</span><span class="badge">Pediatric</span>
+<div style="margin-bottom:28px"></div>
+
+<!-- 1. DATASOURCE -->
+<div class="section">
+  <div class="section-title">1 · Datasource</div>
+  <p>Connect to <code>mv_ip_maternal_child</code> in PostgreSQL. In Tableau: <em>Connect → PostgreSQL</em>, schema <code>public</code>, view <code>mv_ip_maternal_child</code>.</p>
+  <p>This view is <strong>patient-level</strong>, scoped to female patients only (<code>gender = 'F'</code>). One row per female patient regardless of obstetric history — apply a <code>has_obstetric_condition = TRUE</code> filter in Tableau for the obstetric sub-cohort analysis. Boolean and count fields are pre-computed. Use <code>COUNTD([Patient Id])</code> for patient counts.</p>
+  <p>The RPM funnel requires filtering: use <code>has_obstetric_condition = TRUE</code> as the denominator and <code>hypertensive_pregnancy = TRUE</code> as the RPM-eligible numerator.</p>
+</div>
+
+<!-- 2. RELATIONSHIPS -->
+<div class="section">
+  <div class="section-title">2 · Relationships</div>
+  <p>Self-contained. Optional cross-view join for community outreach context:</p>
+  <div class="rel-block">mv_ip_maternal_child  (patient-level, female patients only)
+
+  Optional:
+  mv_ip_maternal_child  <span class="rel-arrow">←[county, city]→</span>  mv_ip_cardiovascular_hypertension
+    (overlay county-level HTN burden with obstetric HTN patients)
+
+  mv_ip_maternal_child  <span class="rel-arrow">←[block_group_geoid = GEOID]→</span>  blockgroup_polygons.geojson
+    (care desert map: prenatal care adequacy by block group)</div>
+</div>
+
+<!-- 3. CALCULATED FIELDS -->
+<div class="section">
+  <div class="section-title">3 · Tableau Calculated Fields</div>
+  <table>
+    <thead><tr><th>Field Name</th><th>Formula</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>RPM Eligible Rate</code></td><td><code>COUNTD(IF [Hypertensive Pregnancy] THEN [Patient Id] END) / COUNTD(IF [Has Obstetric Condition] THEN [Patient Id] END)</code></td><td>Share of OB patients eligible for Remote Patient Monitoring — core annual KPI</td></tr>
+      <tr><td><code>Year 1 RPM Target</code></td><td><code>0.20</code> (Parameter, fixed)</td><td>20% of hypertensive pregnant patients to receive RPM — Year 1 goal</td></tr>
+      <tr><td><code>Year 2 RPM Target</code></td><td><code>0.40</code> (Parameter, fixed)</td><td>40% RPM coverage — Year 2 goal</td></tr>
+      <tr><td><code>Year 3 RPM Target</code></td><td><code>0.92</code> (Parameter, fixed)</td><td>92% RPM coverage — Year 3 goal</td></tr>
+      <tr><td><code>Adequate Prenatal Care Rate</code></td><td><code>COUNTD(IF [Adequate Prenatal Care] AND [Has Obstetric Condition] THEN [Patient Id] END) / COUNTD(IF [Has Obstetric Condition] THEN [Patient Id] END)</code></td><td>% of OB patients with ≥8 prenatal encounters — access quality measure</td></tr>
+      <tr><td><code>Prenatal Vitamin Compliance</code></td><td><code>COUNTD(IF [Has Prenatal Vitamin] AND [Has Obstetric Condition] THEN [Patient Id] END) / COUNTD(IF [Has Obstetric Condition] THEN [Patient Id] END)</code></td><td>Year 1 target = 100% compliance at OB/FBC visits</td></tr>
+      <tr><td><code>Care Desert Flag</code></td><td><code>[Transport Barrier] AND [Is Uninsured]</code></td><td>Combined transport + uninsured barrier — highest access risk patients</td></tr>
+      <tr><td><code>Preterm Rate</code></td><td><code>COUNTD(IF [Preterm Delivery Proxy] AND [Has Obstetric Condition] THEN [Patient Id] END) / COUNTD(IF [Has Obstetric Condition] THEN [Patient Id] END)</code></td><td>Year 2/3 birth outcome measure; tracked by race/ethnicity for equity monitoring</td></tr>
+      <tr><td><code>Net Patient Cost</code></td><td><code>SUM([Total Claim Cost]) - SUM([Total Payer Coverage])</code></td><td>OB patient financial burden — payer gap and patient assistance need</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 4. WORKSHEET ASSEMBLY -->
+<div class="section">
+  <div class="section-title">4 · Worksheet Assembly Steps</div>
+  <ol class="steps">
+    <li><b>Sheet 1 — RPM Eligibility Funnel:</b> Three horizontal bars (largest to smallest): (1) All OB patients, (2) Hypertensive pregnancy patients (RPM eligible), (3) Target at Year 1/2/3 reference lines (20%, 40%, 92%). Use <code>COUNTD(IF...)</code> for each bar. Color: eligible = blue, not eligible = grey. Add three vertical reference lines (<code>Year 1/2/3 RPM Target × total eligible</code>). This is the headline Year 1 deliverable tracker.</li>
+    <li><b>Sheet 2 — Prenatal Care Adequacy by County/City:</b> Cols = <code>County</code> then <code>City</code>, Rows = <code>Adequate Prenatal Care Rate</code>. Bar chart. Color = <code>Transport Barrier</code> (TRUE = red segment, FALSE = blue). Reference line at 80% adequacy benchmark. Identifies care desert geographies.</li>
+    <li><b>Sheet 3 — Prenatal Vitamin Compliance by Payer/Race:</b> Text table (heatmap). Rows = <code>Race</code>, Cols = <code>Payer Ownership</code>. Color = <code>Prenatal Vitamin Compliance</code> rate (white = 100%, red = low). Label = rate. Year 1 target = 100% — red cells identify where compliance is below target, with race and payer dimension exposing equity gaps.</li>
+    <li><b>Sheet 4 — SDoH Barriers for OB Cohort:</b> Grouped bar chart. Cols = <code>County</code>, Rows = three overlapping bars: <code>transport_barrier</code> count, <code>is_uninsured</code> count, <code>Care Desert Flag</code> count. Color by barrier type (transport = amber, uninsured = red, both = dark red). Drives community outreach and Indiana Health Center partnership prioritization.</li>
+    <li><b>Sheet 5 — Preterm Delivery by SDoH Tier and Race:</b> Stacked bar. Rows = <code>Race</code>, Cols = <code>Preterm Rate</code>. Color = <code>SDoH Risk Band</code> (derived from <code>sdoh_score</code>: High/Medium/Low). This is the equity monitoring view for Year 2/3 birth outcome analysis. Sort by overall preterm rate descending.</li>
+    <li><b>Sheet 6 — Maternal Cost Burden by Payer:</b> Rows = <code>Current Payer</code> (sorted by avg Net Patient Cost desc), Cols = <code>AVG(Net Patient Cost)</code>. Bar chart. Color = <code>Payer Ownership</code>. Add error bars (±1 SD). Identifies payers where OB patients face the highest out-of-pocket burden — supports negotiation for bundled maternity benefits.</li>
+  </ol>
+</div>
+
+<!-- 5. TOOLTIPS -->
+<div class="section">
+  <div class="section-title">5 · Tooltips</div>
+  <p style="font-size:12px;color:#57606a;margin-bottom:6px">Sheet 1 — RPM Eligibility Funnel</p>
+  <div class="tooltip-box"><span class="tt-label">Cohort:</span> &lt;Segment Label&gt;
+<span class="tt-label">Patient Count:</span> &lt;COUNTD(Patient Id)&gt;
+<span class="tt-label">RPM Eligible Rate:</span> &lt;RPM Eligible Rate&gt;
+<span class="tt-label">Year 1 Target:</span> 20%  |  Year 2: 40%  |  Year 3: 92%
+<span class="tt-label">Hypertensive Pregnancy:</span> &lt;COUNTD(IF Hypertensive Pregnancy THEN Patient Id END)&gt;
+<span class="tt-label">On Antihtn Med:</span> &lt;COUNTD(IF On Antihtn Med THEN Patient Id END)&gt;</div>
+  <p style="font-size:12px;color:#57606a;margin: 10px 0 6px">Sheet 4 — SDoH Barriers by County</p>
+  <div class="tooltip-box"><span class="tt-label">County:</span> &lt;County&gt;
+<span class="tt-label">OB Patients:</span> &lt;COUNTD(IF Has Obstetric Condition THEN Patient Id END)&gt;
+<span class="tt-label">Transport Barrier:</span> &lt;COUNTD(IF Transport Barrier THEN Patient Id END)&gt;
+<span class="tt-label">Uninsured:</span> &lt;COUNTD(IF Is Uninsured THEN Patient Id END)&gt;
+<span class="tt-label">Care Desert (both):</span> &lt;COUNTD(IF Care Desert Flag THEN Patient Id END)&gt;
+<span class="tt-label">Adequate Prenatal Care:</span> &lt;Adequate Prenatal Care Rate&gt;
+<span class="tt-label">Avg SDoH Score:</span> &lt;AVG(Sdoh Score)&gt;</div>
+</div>
+
+<!-- 6. NARRATIVE -->
+<div class="section">
+  <div class="section-title">6 · Narrative</div>
+  <div class="narrative">Rural Grant County's combination of elevated poverty rates, transportation barriers, and insurance gaps creates a prenatal care access desert that the Great Beginnings service line directly addresses through Remote Patient Monitoring, lactation support, and prenatal vitamin compliance programs. The RPM funnel is the primary Year 1 deliverable — tracking the ramp from 20% to 92% of hypertensive pregnant patients under remote monitoring closes the gap between clinical recommendation and real-world access for patients in Marion, Gas City, and Fairmount who face transportation or coverage barriers. The preterm delivery and vitamin compliance views provide the birth-outcome evidence base that Year 2 and Year 3 analysis will use to demonstrate program effectiveness and justify NICU capacity and pediatric inpatient continuation decisions.</div>
+</div>
+
+<!-- 7. DASHBOARD ASSEMBLY -->
+<div class="section">
+  <div class="section-title">7 · Dashboard Assembly</div>
+  <div class="db-layout">
+    <div class="db-row"><div class="db-cell filter-bar" style="flex:1">FILTERS: County · Race · Payer Ownership · Has Obstetric Condition (toggle) · Transport Barrier · Is Uninsured</div></div>
+    <div class="db-row">
+      <div class="db-cell accent" style="flex:1">KPI: OB Patients</div>
+      <div class="db-cell accent" style="flex:1">KPI: RPM Eligible %</div>
+      <div class="db-cell accent" style="flex:1">KPI: Prenatal Care Rate</div>
+      <div class="db-cell accent" style="flex:1">KPI: Preterm Rate</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:1.2">RPM Funnel (Year 1/2/3 targets)</div>
+      <div class="db-cell" style="flex:1.8">Prenatal Care Adequacy by City (Bar)</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:1">Vitamin Compliance Heatmap (Race × Payer)</div>
+      <div class="db-cell" style="flex:1">SDoH Barriers by County</div>
+      <div class="db-cell" style="flex:1">Preterm Rate by Race + SDoH</div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex:3">Maternal Cost Burden by Payer (full width)</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:#57606a;margin-top:8px">Size: 1200 × 1000 px. Filter action: clicking a county on Sheet 2 filters Sheets 4 and 5. Toggle <code>Has Obstetric Condition</code> to switch between full female cohort and OB-only sub-cohort. All data is synthetic (Synthea-generated).</p>
+</div>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

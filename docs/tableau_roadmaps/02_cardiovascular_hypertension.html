@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tableau Roadmap — Cardiovascular &amp; Hypertension | Marion Health 2026–2029</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #ffffff;
+    color: #1f2328;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 24px 48px;
+  }
+
+  /* ── Header ── */
+  .header-badge {
+    display: inline-block;
+    background: #3b82d4;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f2328;
+    line-height: 1.3;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: #57606a;
+    margin-top: 4px;
+  }
+  .header-divider {
+    border: none;
+    border-top: 2px solid #3b82d4;
+    margin: 18px 0 28px;
+  }
+
+  /* ── Section titles ── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #57606a;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+  }
+
+  /* ── Section spacing ── */
+  section {
+    margin-bottom: 36px;
+  }
+
+  /* ── Monospace / code ── */
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12.5px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: #1f2328;
+  }
+
+  pre {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12.5px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.7;
+    color: #1f2328;
+  }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  th {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: #57606a;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td {
+    border: 1px solid #e5e7eb;
+    padding: 7px 10px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: #f7f8fa;
+  }
+  td code {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── Info box ── */
+  .info-box {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #3b82d4;
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #1f2328;
+  }
+  .info-box + .info-box { margin-top: 10px; }
+  .info-box strong { color: #3b82d4; }
+
+  /* ── Narrative blockquote ── */
+  blockquote.narrative {
+    border-left: 4px solid #f59e0b;
+    background: #fffef5;
+    padding: 14px 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13.5px;
+    color: #1f2328;
+    line-height: 1.7;
+  }
+  blockquote.narrative cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #57606a;
+    font-style: normal;
+  }
+
+  /* ── Tooltip block ── */
+  .tooltip-block {
+    background: #1f2328;
+    color: #e5e7eb;
+    border-radius: 5px;
+    padding: 14px 16px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.9;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .tooltip-block .lbl { color: #93c5fd; font-weight: 600; }
+  .tooltip-block .val { color: #e5e7eb; }
+  .tooltip-block .sep { color: #57606a; }
+
+  /* ── Ordered / unordered lists ── */
+  ol, ul {
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 6px;
+    font-size: 13.5px;
+  }
+  li strong { color: #1f2328; }
+
+  /* ── Worksheet steps ── */
+  .sheet-block {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .sheet-block .sheet-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7c5cd8;
+    margin-bottom: 4px;
+  }
+  .sheet-block .sheet-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2328;
+    margin-bottom: 8px;
+  }
+  .sheet-block ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .sheet-block li {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  /* ── KPI cards ── */
+  .kpi-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    flex: 1 1 140px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-top: 3px solid #3b82d4;
+    border-radius: 4px;
+    padding: 12px 14px;
+    min-width: 140px;
+  }
+  .kpi-card.kpi-purple { border-top-color: #7c5cd8; }
+  .kpi-card.kpi-amber  { border-top-color: #f59e0b; }
+  .kpi-card.kpi-red    { border-top-color: #ef4444; }
+  .kpi-card .kpi-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #57606a;
+    margin-bottom: 4px;
+  }
+  .kpi-card .kpi-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2328;
+  }
+  .kpi-card .kpi-sub {
+    font-size: 11px;
+    color: #57606a;
+    margin-top: 2px;
+  }
+
+  /* ── Dashboard mockup ── */
+  .dashboard-shell {
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12px;
+    background: #ffffff;
+  }
+  .db-topbar {
+    background: #1f2328;
+    color: #e5e7eb;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .db-topbar .db-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .db-filterbar {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 7px 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .db-filter-pill {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: #57606a;
+  }
+  .db-kpi-row {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .db-kpi {
+    flex: 1;
+    padding: 10px 12px;
+    border-right: 1px solid #e5e7eb;
+    text-align: center;
+  }
+  .db-kpi:last-child { border-right: none; }
+  .db-kpi .dk-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: #57606a; }
+  .db-kpi .dk-val { font-size: 17px; font-weight: 700; color: #1f2328; }
+  .db-kpi .dk-bar { height: 3px; border-radius: 2px; margin-top: 4px; }
+  .db-body {
+    display: flex;
+    height: 460px;
+  }
+  .db-left {
+    width: 58%;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+  }
+  .db-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .db-cell {
+    flex: 1;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .db-cell:last-child { border-bottom: none; }
+  .db-cell-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #57606a;
+    margin-bottom: 6px;
+  }
+  .db-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .db-bar-label { font-size: 10px; color: #57606a; width: 58px; text-align: right; flex-shrink: 0; }
+  .db-bar-track { flex: 1; background: #e5e7eb; border-radius: 2px; height: 8px; }
+  .db-bar-fill { height: 8px; border-radius: 2px; }
+  .db-scatter-area {
+    flex: 1;
+    position: relative;
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    background: #f7f8fa;
+    overflow: hidden;
+  }
+  .db-dot-mark {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+  }
+  .db-stacked-row {
+    display: flex;
+    height: 14px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 5px;
+  }
+  .db-legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .db-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: #57606a;
+  }
+  .db-legend-swatch {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .db-gap-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .db-gap-label { font-size: 10px; color: #57606a; width: 48px; flex-shrink: 0; }
+  .db-gap-track { flex: 1; background: #e5e7eb; border-radius: 2px; height: 12px; position: relative; }
+  .db-gap-fill  { height: 12px; border-radius: 2px 0 0 2px; }
+  .db-gap-marker { position: absolute; top: 0; height: 12px; width: 2px; background: #ef4444; }
+  .db-caption { font-size: 9px; color: #57606a; margin-top: 4px; }
+
+  /* ── Columns layout ── */
+  .two-col {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .two-col > * { flex: 1 1 320px; }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 48px;
+    padding-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="header-badge">Marion Health · Tableau Public Roadmap</div>
+  <h1 class="header-title">Cardiovascular &amp; Hypertension</h1>
+  <p class="header-sub">Service Line: Healthy Hearts / Cardiovascular &amp; Emergency &nbsp;·&nbsp; Implementation Plan 2026–2029 &nbsp;·&nbsp; View: <code>mv_ip_cardiovascular_hypertension</code></p>
+  <hr class="header-divider" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       0. NARRATIVE
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">Clinical &amp; Community Context</div>
+    <blockquote class="narrative">
+      Grant County carries a hypertension prevalence of <strong>37.4%</strong> per CDC PLACES data — well above the Indiana state average — driven by documented social determinants including high poverty rates, limited vehicle access, and food insecurity addressable through Second Harvest Food Bank partnerships and Parish Nurse outreach. Marion Health's implementation plan targets a <strong>20% year-over-year increase</strong> in the proportion of patients with severely elevated BP (≥ 180/110) who receive appropriate treatment or medication adjustment, measured at discharge to home, across both inpatient and outpatient settings. Years 2 and 3 sustain that same 20% compounding improvement, with community channels — Bridges to Health and parish nursing — serving as force-multipliers for populations with the highest SDoH burden.
+      <cite>Source: CDC PLACES 2023; Marion Health IP 2026–2029; Indiana State Dept. of Health</cite>
+    </blockquote>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       1. DATASOURCE
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">1 · Datasource</div>
+    <div class="info-box" style="margin-bottom:10px;">
+      <strong>View name:</strong> <code>mv_ip_cardiovascular_hypertension</code><br />
+      <strong>Type:</strong> PostgreSQL materialized view &nbsp;·&nbsp; <strong>Grain:</strong> Pre-aggregated (not patient-level — one row per dimensional combination)
+    </div>
+
+    <p style="font-size:13px; color:#57606a; margin-bottom:8px;">Connection steps in Tableau Desktop / Tableau Public:</p>
+    <ol>
+      <li>Open Tableau → <strong>Connect → To a Server → PostgreSQL</strong>.</li>
+      <li>Enter server hostname, port (<code>5432</code>), database name, username, and password provided by your DBA or the Marion Health analytics environment.</li>
+      <li>In the <em>Schema</em> dropdown select the schema that owns the view (e.g. <code>analytics</code> or <code>public</code>).</li>
+      <li>In the search box type <code>mv_ip_cardiovascular_hypertension</code> and drag the view to the canvas — do <strong>not</strong> use <em>New Custom SQL</em> unless filtering is required, as the view is already aggregated.</li>
+      <li>Set <strong>Extract</strong> (recommended for Tableau Public) with an incremental refresh on a timestamp column if one is added in future view versions; otherwise a full refresh is appropriate.</li>
+      <li>Verify row count matches expected dimensional combinations before building any worksheets.</li>
+    </ol>
+
+    <div class="info-box" style="margin-top:12px;">
+      <strong>Important — pre-aggregated grain:</strong> Every measure in this view is already a count or average rolled up across the dimension columns (<code>facility_name</code>, <code>payer_name</code>, <code>county</code>, <code>city</code>, <code>gender</code>, <code>race</code>, <code>age_decade</code>, <code>encounter_class</code>). Never use <em>COUNT(DISTINCT patient_id)</em> or row-level LOD expressions — use <code>SUM()</code> aggregations on the numeric columns only.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       2. RELATIONSHIPS
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">2 · Relationships &amp; Joins</div>
+    <p style="font-size:13px; margin-bottom:10px;">No joins are required. The materialized view is self-contained for all analytical worksheets in this roadmap.</p>
+    <div class="info-box">
+      <strong>Optional — Facility Geocode CSV (map view only):</strong> To enable a filled-map or symbol-map worksheet, join an external CSV named <code>facility_geocode.csv</code> on the key <code>facility_name</code> (exact string match). The CSV must contain at minimum <code>facility_name</code>, <code>latitude</code>, <code>longitude</code>, and optionally <code>facility_address</code>. In Tableau's relationship editor set the join type to <em>Left</em> (keep all view rows; unmatched facilities appear without a pin). If geocodes are stored directly in the database, replace the CSV with a second table reference — the relationship key remains <code>facility_name</code>.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       3. CALCULATED FIELDS
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">3 · Calculated Fields</div>
+    <p style="font-size:13px; margin-bottom:10px;">Create each field via <em>Analysis → Create Calculated Field</em>. All formulas assume SUM aggregation over the pre-aggregated counts.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">Field Name</th>
+          <th style="width:44%;">Formula</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hypertension Rate</strong></td>
+          <td><code>SUM([hypertension_n]) / SUM([patient_count])</code></td>
+          <td>Share of patients in each segment with a hypertension diagnosis — primary prevalence KPI.</td>
+        </tr>
+        <tr>
+          <td><strong>Severe HTN Rate</strong></td>
+          <td><code>SUM([severe_htn_proxy_n]) / SUM([patient_count])</code></td>
+          <td>Proportion with BP ≥ 180/110 proxy; drives urgency weighting on the SDoH scatter.</td>
+        </tr>
+        <tr>
+          <td><strong>Intervention Rate (Antihtn Rx)</strong></td>
+          <td><code>SUM([antihtn_rx_n]) / SUM([hypertension_n])</code></td>
+          <td>Core implementation plan measure — % of HTN patients receiving antihypertensive Rx; target line applied here.</td>
+        </tr>
+        <tr>
+          <td><strong>Baseline Intervention Rate</strong> <em>(parameter seed)</em></td>
+          <td><code>SUM([antihtn_rx_n]) / SUM([hypertension_n])</code> <em>computed at all-facility scope; capture this value as the parameter default</em></td>
+          <td>Used as the starting point for the Year 1 / Year 2 / Year 3 target parameter lines.</td>
+        </tr>
+        <tr>
+          <td><strong>Year 1 Target</strong> <em>(Parameter)</em></td>
+          <td>
+            Create a Float parameter named <code>[Baseline Rate]</code> (default = observed baseline, e.g. <code>0.45</code>).<br />
+            Calculated field: <code>[Baseline Rate] * 1.20</code>
+          </td>
+          <td>Renders as a reference line on Sheet 2. Multiply by 1.20 for Year 1; duplicate the field at ×1.44 and ×1.728 for Years 2 &amp; 3.</td>
+        </tr>
+        <tr>
+          <td><strong>Year 2 Target</strong></td>
+          <td><code>[Baseline Rate] * 1.44</code></td>
+          <td>Compounded 20% improvement over baseline — optional reference line.</td>
+        </tr>
+        <tr>
+          <td><strong>Year 3 Target</strong></td>
+          <td><code>[Baseline Rate] * 1.728</code></td>
+          <td>Compounded 20% improvement — optional reference line.</td>
+        </tr>
+        <tr>
+          <td><strong>Diabetes Comorbidity %</strong></td>
+          <td><code>SUM([diabetes_comorbidity_n]) / SUM([hypertension_n])</code></td>
+          <td>Share of HTN patients who also have diabetes; color-encodes risk stratification.</td>
+        </tr>
+        <tr>
+          <td><strong>Coverage Gap</strong></td>
+          <td><code>1 - (SUM([antihtn_rx_n]) / SUM([severe_htn_proxy_n]))</code></td>
+          <td>Proportion of severely hypertensive patients <em>not</em> receiving Rx — the gap the program must close. Used as KPI card and on Sheet 3.</td>
+        </tr>
+        <tr>
+          <td><strong>Payer Risk Tier</strong></td>
+          <td><code>IF [payer_type] = "GOVERNMENT" THEN "Public" ELSE "Commercial" END</code></td>
+          <td>Collapses payer_type to a two-value dimension for Sheet 5 stacked bar and filter interaction.</td>
+        </tr>
+        <tr>
+          <td><strong>Avg Claim Cost (Formatted)</strong></td>
+          <td><code>SUM([total_claim_cost]) / SUM([patient_count])</code></td>
+          <td>Cost per patient — tooltip enrichment and optional KPI. Use <em>Number (Custom)</em> format <code>$#,##0</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-box" style="margin-top:12px;">
+      <strong>Format all rate fields</strong> as <em>Percentage</em> with 1 decimal place via <em>Default Properties → Number Format</em> on the calculated field. This ensures consistent display in tooltips and axis labels without wrapping in additional format functions.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       4. WORKSHEET ASSEMBLY
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">4 · Worksheet Assembly Steps</div>
+
+    <!-- Sheet 1 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 1</div>
+      <div class="sheet-title">Hypertension Prevalence by Facility</div>
+      <ol>
+        <li>Drag <code>facility_name</code> to <strong>Rows</strong>; sort descending by <em>Hypertension Rate</em>.</li>
+        <li>Drag <strong>Hypertension Rate</strong> to <strong>Columns</strong> — Tableau will aggregate via SUM of numerator / SUM of denominator.</li>
+        <li>Drag <code>facility_type</code> to <strong>Color</strong> on the Marks card. Assign a manual palette: Inpatient → <code>#3b82d4</code>, Outpatient → <code>#7c5cd8</code>, Community → <code>#f59e0b</code>.</li>
+        <li>Drag <strong>Hypertension Rate</strong> to <strong>Label</strong>; set label alignment to <em>right, inside end</em>.</li>
+        <li>Add a <strong>Reference Line</strong> on the x-axis at value <code>0.374</code> (CDC PLACES Grant County benchmark); label it <em>"Grant Co. CDC 37.4%"</em>; set line style to dashed, color <code>#ef4444</code>.</li>
+        <li>Set axis range 0–1, format as percentage. Title: <em>"Hypertension Prevalence Rate by Facility"</em>.</li>
+        <li>Apply the dark tooltip block (see Section 5).</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 2 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 2</div>
+      <div class="sheet-title">Intervention Rate vs Year 1 Target (Bar + Reference Line)</div>
+      <ol>
+        <li>Drag <code>facility_name</code> to <strong>Rows</strong>, sorted descending by <em>Intervention Rate (Antihtn Rx)</em>.</li>
+        <li>Drag <strong>Intervention Rate (Antihtn Rx)</strong> to <strong>Columns</strong>; set bar color to <code>#3b82d4</code>.</li>
+        <li>Add a <strong>Reference Line</strong> on the axis using the <em>Year 1 Target</em> calculated field; set type to <em>Constant</em>, line style to solid, color <code>#f59e0b</code>, label <em>"Year 1 Target (+20%)"</em>.</li>
+        <li>Optionally add Year 2 (<code>#7c5cd8</code> dashed) and Year 3 (<code>#57606a</code> dashed) reference lines for multi-year planning views.</li>
+        <li>Drag <strong>Diabetes Comorbidity %</strong> to <strong>Color</strong> with a sequential orange palette to encode comorbidity risk within each bar.</li>
+        <li>Title: <em>"Antihypertensive Rx Intervention Rate vs Implementation Targets"</em>.</li>
+        <li>Enable <strong>Tooltips</strong> (see Section 5).</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 3 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 3</div>
+      <div class="sheet-title">Severe HTN Proxy vs Antihtn Rx — Coverage Gap by County / City</div>
+      <ol>
+        <li>Create a <em>measure names / measure values</em> dual-bar. Place <code>county</code> then <code>city</code> on <strong>Rows</strong>.</li>
+        <li>Hold Ctrl and drag both <code>severe_htn_proxy_n</code> and <code>antihtn_rx_n</code> to <strong>Columns</strong> — Tableau places them as separate axes.</li>
+        <li>Right-click the second axis → <em>Dual Axis</em> → <em>Synchronize Axis</em> to overlay both bars on the same scale.</li>
+        <li>Color <code>severe_htn_proxy_n</code> bars <code>#ef4444</code> (risk) and <code>antihtn_rx_n</code> bars <code>#3b82d4</code> (treated).</li>
+        <li>Drag <strong>Coverage Gap</strong> to <strong>Label</strong> on the <code>severe_htn_proxy_n</code> Marks card so the gap percentage floats at the end of each red bar.</li>
+        <li>Sort rows descending by <code>severe_htn_proxy_n</code> so highest-need locations appear at top.</li>
+        <li>Title: <em>"Severe HTN Exposure vs Treated — Coverage Gap by Location"</em>.</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 4 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 4</div>
+      <div class="sheet-title">SDoH Overlay — Avg SDoH Score vs Severe HTN Proxy (Scatter)</div>
+      <ol>
+        <li>Drag <code>avg_sdoh_score</code> to <strong>Columns</strong> (aggregated as AVG — the view already stores averages; confirm with your DBA whether re-averaging is valid or whether SUM / MAX is more appropriate).</li>
+        <li>Drag <strong>Severe HTN Rate</strong> to <strong>Rows</strong>.</li>
+        <li>Drag <code>county</code> to <strong>Detail</strong> on the Marks card (set mark type to <em>Circle</em>).</li>
+        <li>Drag <code>patient_count</code> (SUM) to <strong>Size</strong>; adjust size range so smallest bubble ≥ 8 px.</li>
+        <li>Drag <code>avg_poverty_rate</code> to <strong>Color</strong> with a sequential blue palette (low = light, high = dark <code>#1e3a5f</code>).</li>
+        <li>Add a <strong>Trend Line</strong> (linear, per pane) to visualize SDoH–severity correlation; show confidence interval bands.</li>
+        <li>Add reference lines at median values of both axes.</li>
+        <li>Title: <em>"SDoH Burden vs Severe Hypertension Rate — by County (size = patient volume)"</em>.</li>
+      </ol>
+    </div>
+
+    <!-- Sheet 5 -->
+    <div class="sheet-block">
+      <div class="sheet-num">Sheet 5</div>
+      <div class="sheet-title">Payer Mix for Hypertensive Patients — Stacked Bar by Encounter Class</div>
+      <ol>
+        <li>Drag <code>encounter_class</code> to <strong>Rows</strong>.</li>
+        <li>Drag <strong>Hypertension Rate</strong> (or <code>hypertension_n</code> SUM for absolute counts) to <strong>Columns</strong>.</li>
+        <li>Drag <code>payer_type</code> to <strong>Color</strong>; or substitute <strong>Payer Risk Tier</strong> for a simplified two-color view.</li>
+        <li>Set mark type to <em>Bar</em> and stack mode to <em>Stacked</em>.</li>
+        <li>Drag <strong>Payer Risk Tier</strong> to <strong>Filter</strong> (show as quick filter on dashboard).</li>
+        <li>Drag <code>payer_name</code> to <strong>Tooltip</strong> for payer-level drill-down.</li>
+        <li>Title: <em>"Payer Mix Among Hypertensive Patients by Encounter Class"</em>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       5. TOOLTIPS
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">5 · Tooltip Configuration</div>
+    <p style="font-size:13px; margin-bottom:10px;">In Tableau's tooltip editor, paste the block below (adjust field tokens using the <em>Insert</em> menu). Enable <em>Include command buttons</em> = off; check <em>Responsive</em>. Background is set via the Tableau tooltip style panel — choose <em>Dark</em> preset, or manually set background hex to <code>#1f2328</code> and text color to <code>#e5e7eb</code>.</p>
+
+    <p style="font-size:12px; color:#57606a; margin-bottom:6px;">Primary tooltip template (Sheets 1, 2, 3):</p>
+    <div class="tooltip-block"><span class="lbl">Facility        </span><span class="sep">│ </span><span class="val">&lt;facility_name&gt;</span>
+<span class="lbl">Facility Type   </span><span class="sep">│ </span><span class="val">&lt;facility_type&gt;</span>
+<span class="lbl">County / City   </span><span class="sep">│ </span><span class="val">&lt;county&gt; / &lt;city&gt;</span>
+<span class="sep">────────────────────────────────────────</span>
+<span class="lbl">Patients (Total)</span><span class="sep">│ </span><span class="val">&lt;SUM(patient_count)&gt;</span>
+<span class="lbl">HTN Patients    </span><span class="sep">│ </span><span class="val">&lt;SUM(hypertension_n)&gt;</span>
+<span class="lbl">Hypertension %  </span><span class="sep">│ </span><span class="val">&lt;Hypertension Rate&gt;</span>
+<span class="lbl">Severe HTN      </span><span class="sep">│ </span><span class="val">&lt;SUM(severe_htn_proxy_n)&gt;</span>
+<span class="lbl">Severe HTN Rate </span><span class="sep">│ </span><span class="val">&lt;Severe HTN Rate&gt;</span>
+<span class="sep">────────────────────────────────────────</span>
+<span class="lbl">Antihtn Rx      </span><span class="sep">│ </span><span class="val">&lt;SUM(antihtn_rx_n)&gt;</span>
+<span class="lbl">Intervention %  </span><span class="sep">│ </span><span class="val">&lt;Intervention Rate (Antihtn Rx)&gt;</span>
+<span class="lbl">Coverage Gap    </span><span class="sep">│ </span><span class="val">&lt;Coverage Gap&gt;</span>
+<span class="lbl">Diabetes Co.    </span><span class="sep">│ </span><span class="val">&lt;Diabetes Comorbidity %&gt;</span>
+<span class="sep">────────────────────────────────────────</span>
+<span class="lbl">Avg SDoH Score  </span><span class="sep">│ </span><span class="val">&lt;AVG(avg_sdoh_score)&gt;</span>
+<span class="lbl">Poverty Rate    </span><span class="sep">│ </span><span class="val">&lt;AVG(avg_poverty_rate)&gt;</span>
+<span class="lbl">Uninsured Rate  </span><span class="sep">│ </span><span class="val">&lt;AVG(avg_uninsured_rate)&gt;</span>
+<span class="lbl">No Vehicle      </span><span class="sep">│ </span><span class="val">&lt;AVG(avg_no_vehicle_rate)&gt;</span>
+<span class="sep">────────────────────────────────────────</span>
+<span class="lbl">Avg Claim Cost  </span><span class="sep">│ </span><span class="val">&lt;Avg Claim Cost (Formatted)&gt;</span></div>
+
+    <p style="font-size:12px; color:#57606a; margin: 10px 0 6px;">SDoH scatter tooltip (Sheet 4 — abbreviated):</p>
+    <div class="tooltip-block"><span class="lbl">County          </span><span class="sep">│ </span><span class="val">&lt;county&gt;</span>
+<span class="lbl">Patient Volume  </span><span class="sep">│ </span><span class="val">&lt;SUM(patient_count)&gt;</span>
+<span class="lbl">Severe HTN Rate </span><span class="sep">│ </span><span class="val">&lt;Severe HTN Rate&gt;</span>
+<span class="lbl">Avg SDoH Score  </span><span class="sep">│ </span><span class="val">&lt;AVG(avg_sdoh_score)&gt;</span>
+<span class="lbl">Poverty Rate    </span><span class="sep">│ </span><span class="val">&lt;AVG(avg_poverty_rate)&gt;</span>
+<span class="lbl">No Vehicle      </span><span class="sep">│ </span><span class="val">&lt;AVG(avg_no_vehicle_rate)&gt;</span></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       6. DASHBOARD ASSEMBLY
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">6 · Dashboard Assembly</div>
+
+    <p style="font-size:13px; margin-bottom:10px;">
+      Set dashboard size to <strong>Fixed — 1200 × 900 px</strong> in <em>Dashboard → Size</em>. Arrange objects as described below. Use a <em>Vertical</em> layout container as the root; nest <em>Horizontal</em> containers for multi-column rows.
+    </p>
+
+    <p style="font-size:13px; font-weight:600; margin-bottom:6px;">KPI Cards — drag 4 <em>Text</em> objects into a horizontal container at the top:</p>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Total HTN Patients</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">SUM(hypertension_n)</div>
+      </div>
+      <div class="kpi-card kpi-red">
+        <div class="kpi-label">Severe HTN Count</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">SUM(severe_htn_proxy_n)</div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-label">Intervention Rate</div>
+        <div class="kpi-value">—%</div>
+        <div class="kpi-sub">Antihtn Rx / HTN Patients</div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-label">Coverage Gap</div>
+        <div class="kpi-value">—%</div>
+        <div class="kpi-sub">1 − (Rx / Severe HTN)</div>
+      </div>
+    </div>
+
+    <p style="font-size:13px; font-weight:600; margin: 16px 0 8px;">Visual layout mockup (1200 × 900):</p>
+
+    <div class="dashboard-shell">
+      <!-- Title bar -->
+      <div class="db-topbar">
+        <span class="db-dot" style="background:#ef4444;"></span>
+        <span class="db-dot" style="background:#f59e0b;"></span>
+        <span class="db-dot" style="background:#22c55e;"></span>
+        &nbsp;&nbsp;Marion Health · Cardiovascular &amp; Hypertension · 2026–2029
+      </div>
+
+      <!-- Filter bar -->
+      <div class="db-filterbar">
+        <span style="font-size:11px; font-weight:600; color:#57606a;">Filters:</span>
+        <span class="db-filter-pill">Facility Type ▾</span>
+        <span class="db-filter-pill">County ▾</span>
+        <span class="db-filter-pill">Encounter Class ▾</span>
+        <span class="db-filter-pill">Payer Risk Tier ▾</span>
+        <span class="db-filter-pill">Age Decade ▾</span>
+        <span class="db-filter-pill">Gender ▾</span>
+        <span class="db-filter-pill" style="margin-left:auto; border-color:#3b82d4; color:#3b82d4;">Year Target: 1 ▾</span>
+      </div>
+
+      <!-- KPI row -->
+      <div class="db-kpi-row">
+        <div class="db-kpi">
+          <div class="dk-label">Total HTN Patients</div>
+          <div class="dk-val" style="color:#3b82d4;">—</div>
+          <div class="dk-bar" style="background:#3b82d4;"></div>
+        </div>
+        <div class="db-kpi">
+          <div class="dk-label">Severe HTN Count</div>
+          <div class="dk-val" style="color:#ef4444;">—</div>
+          <div class="dk-bar" style="background:#ef4444;"></div>
+        </div>
+        <div class="db-kpi">
+          <div class="dk-label">Intervention Rate</div>
+          <div class="dk-val" style="color:#7c5cd8;">—%</div>
+          <div class="dk-bar" style="background:#7c5cd8;"></div>
+        </div>
+        <div class="db-kpi">
+          <div class="dk-label">Coverage Gap</div>
+          <div class="dk-val" style="color:#f59e0b;">—%</div>
+          <div class="dk-bar" style="background:#f59e0b;"></div>
+        </div>
+      </div>
+
+      <!-- Body: left (sheets 1+2), right (sheets 3+4+5) -->
+      <div class="db-body">
+        <!-- Left column: Sheet 1 (top) + Sheet 2 (bottom) -->
+        <div class="db-left">
+          <div class="db-cell">
+            <div class="db-cell-title">Sheet 1 · HTN Prevalence by Facility</div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility A</span><div class="db-bar-track"><div class="db-bar-fill" style="width:72%;background:#3b82d4;"></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility B</span><div class="db-bar-track"><div class="db-bar-fill" style="width:61%;background:#7c5cd8;"></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility C</span><div class="db-bar-track"><div class="db-bar-fill" style="width:55%;background:#3b82d4;"></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility D</span><div class="db-bar-track"><div class="db-bar-fill" style="width:47%;background:#f59e0b;"></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility E</span><div class="db-bar-track"><div class="db-bar-fill" style="width:40%;background:#7c5cd8;"></div></div></div>
+            <div class="db-legend">
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#3b82d4;"></div>Inpatient</div>
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#7c5cd8;"></div>Outpatient</div>
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#f59e0b;"></div>Community</div>
+            </div>
+            <div class="db-caption">▪ Red dashed line = CDC PLACES Grant Co. 37.4%</div>
+          </div>
+          <div class="db-cell">
+            <div class="db-cell-title">Sheet 2 · Intervention Rate vs Year 1 Target</div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility A</span><div class="db-bar-track" style="position:relative;"><div class="db-bar-fill" style="width:58%;background:#3b82d4;"></div><div style="position:absolute;top:0;left:68%;width:2px;height:8px;background:#f59e0b;"></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility B</span><div class="db-bar-track" style="position:relative;"><div class="db-bar-fill" style="width:71%;background:#3b82d4;"></div><div style="position:absolute;top:0;left:68%;width:2px;height:8px;background:#f59e0b;"></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility C</span><div class="db-bar-track" style="position:relative;"><div class="db-bar-fill" style="width:50%;background:#3b82d4;"></div><div style="position:absolute;top:0;left:68%;width:2px;height:8px;background:#f59e0b;"></div></div></div>
+            <div class="db-bar-row"><span class="db-bar-label">Facility D</span><div class="db-bar-track" style="position:relative;"><div class="db-bar-fill" style="width:44%;background:#3b82d4;"></div><div style="position:absolute;top:0;left:68%;width:2px;height:8px;background:#f59e0b;"></div></div></div>
+            <div class="db-legend">
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#3b82d4;"></div>Intervention Rate</div>
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#f59e0b;"></div>Year 1 Target (+20%)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Sheet 3 (top), Sheet 4 (mid), Sheet 5 (bottom) -->
+        <div class="db-right">
+          <div class="db-cell">
+            <div class="db-cell-title">Sheet 3 · Coverage Gap — Severe HTN vs Rx</div>
+            <div class="db-gap-row"><span class="db-gap-label">Grant Co</span><div class="db-gap-track"><div class="db-gap-fill" style="width:55%;background:#3b82d4;"></div><div class="db-gap-marker" style="left:82%;"></div></div></div>
+            <div class="db-gap-row"><span class="db-gap-label">Jay Co</span><div class="db-gap-track"><div class="db-gap-fill" style="width:48%;background:#3b82d4;"></div><div class="db-gap-marker" style="left:75%;"></div></div></div>
+            <div class="db-gap-row"><span class="db-gap-label">Blackford</span><div class="db-gap-track"><div class="db-gap-fill" style="width:40%;background:#3b82d4;"></div><div class="db-gap-marker" style="left:70%;"></div></div></div>
+            <div class="db-legend">
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#3b82d4;"></div>Antihtn Rx</div>
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#ef4444;"></div>Severe HTN proxy</div>
+            </div>
+          </div>
+          <div class="db-cell">
+            <div class="db-cell-title">Sheet 4 · SDoH Score vs Severe HTN Rate (Scatter)</div>
+            <div class="db-scatter-area">
+              <div class="db-dot-mark" style="width:22px;height:22px;background:#1e3a5f;top:18%;left:68%;"></div>
+              <div class="db-dot-mark" style="width:16px;height:16px;background:#3b82d4;top:40%;left:45%;"></div>
+              <div class="db-dot-mark" style="width:28px;height:28px;background:#1e3a5f;top:12%;left:78%;"></div>
+              <div class="db-dot-mark" style="width:12px;height:12px;background:#93c5fd;top:62%;left:28%;"></div>
+              <div class="db-dot-mark" style="width:18px;height:18px;background:#3b82d4;top:52%;left:55%;"></div>
+              <div style="position:absolute;bottom:4px;left:6px;font-size:9px;color:#57606a;">← Low SDoH</div>
+              <div style="position:absolute;bottom:4px;right:6px;font-size:9px;color:#57606a;">High SDoH →</div>
+              <div style="position:absolute;top:4px;left:4px;font-size:9px;color:#57606a;writing-mode:vertical-lr;transform:rotate(180deg);">Severe HTN Rate ↑</div>
+            </div>
+            <div class="db-caption">Size = patient count &nbsp;·&nbsp; Color = avg poverty rate</div>
+          </div>
+          <div class="db-cell">
+            <div class="db-cell-title">Sheet 5 · Payer Mix — Hypertensive Patients</div>
+            <div class="db-stacked-row"><div style="flex:3;background:#3b82d4;"></div><div style="flex:2;background:#7c5cd8;"></div><div style="flex:1;background:#f59e0b;"></div></div>
+            <div style="font-size:10px;color:#57606a;margin-bottom:3px;">Inpatient</div>
+            <div class="db-stacked-row"><div style="flex:2;background:#3b82d4;"></div><div style="flex:3;background:#7c5cd8;"></div><div style="flex:1;background:#f59e0b;"></div></div>
+            <div style="font-size:10px;color:#57606a;margin-bottom:3px;">Outpatient</div>
+            <div class="db-stacked-row"><div style="flex:1;background:#3b82d4;"></div><div style="flex:2;background:#7c5cd8;"></div><div style="flex:3;background:#f59e0b;"></div></div>
+            <div style="font-size:10px;color:#57606a;margin-bottom:5px;">Community</div>
+            <div class="db-legend">
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#3b82d4;"></div>Medicare/Medicaid</div>
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#7c5cd8;"></div>Commercial</div>
+              <div class="db-legend-item"><div class="db-legend-swatch" style="background:#f59e0b;"></div>Uninsured/Self-Pay</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:12px; color:#57606a; margin-top:10px;">
+      <strong>Layout notes:</strong> All 5 sheets should be set to <em>Fit Width</em>. Use <em>Blank</em> objects (4px padding) as gutters. Pin the filter bar to the top of the root container using <em>Floating</em> = off. The Year Target parameter control renders as a single-value dropdown via <em>Dashboard → Show Parameter Control</em>.
+    </p>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       COLUMN REFERENCE
+  ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-title">Appendix · Column Reference — mv_ip_cardiovascular_hypertension</div>
+    <table>
+      <thead>
+        <tr><th>Column</th><th>Type</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>facility_name</code></td><td>VARCHAR</td><td>Dimension — primary entity key; join anchor for geocode CSV</td></tr>
+        <tr><td><code>facility_type</code></td><td>VARCHAR</td><td>Dimension — Inpatient / Outpatient / Community; Sheet 1 color</td></tr>
+        <tr><td><code>payer_name</code></td><td>VARCHAR</td><td>Dimension — tooltip drill-down on Sheet 5</td></tr>
+        <tr><td><code>payer_type</code></td><td>VARCHAR</td><td>Dimension — input to <em>Payer Risk Tier</em> calc</td></tr>
+        <tr><td><code>county</code></td><td>VARCHAR</td><td>Dimension — Sheet 3 axis; Sheet 4 detail mark</td></tr>
+        <tr><td><code>city</code></td><td>VARCHAR</td><td>Dimension — Sheet 3 secondary axis</td></tr>
+        <tr><td><code>gender</code></td><td>VARCHAR</td><td>Dimension — dashboard filter</td></tr>
+        <tr><td><code>race</code></td><td>VARCHAR</td><td>Dimension — equity sub-analysis filter</td></tr>
+        <tr><td><code>age_decade</code></td><td>VARCHAR</td><td>Dimension — dashboard filter; risk stratification</td></tr>
+        <tr><td><code>encounter_class</code></td><td>VARCHAR</td><td>Dimension — Sheet 5 rows; filter</td></tr>
+        <tr><td><code>patient_count</code></td><td>INTEGER</td><td>Measure — denominator for rate calcs; Sheet 4 size</td></tr>
+        <tr><td><code>encounter_count</code></td><td>INTEGER</td><td>Measure — utilization measure; tooltip</td></tr>
+        <tr><td><code>hypertension_n</code></td><td>INTEGER</td><td>Measure — HTN diagnosis count; numerator for Hypertension Rate</td></tr>
+        <tr><td><code>severe_htn_proxy_n</code></td><td>INTEGER</td><td>Measure — BP ≥ 180/110 proxy; Sheet 3 red bar; KPI</td></tr>
+        <tr><td><code>antihtn_rx_n</code></td><td>INTEGER</td><td>Measure — treated count; Sheet 3 blue bar; Intervention Rate numerator</td></tr>
+        <tr><td><code>diabetes_comorbidity_n</code></td><td>INTEGER</td><td>Measure — HTN+diabetes overlap; Diabetes Comorbidity % calc</td></tr>
+        <tr><td><code>avg_sdoh_score</code></td><td>NUMERIC</td><td>Measure — composite SDoH index; Sheet 4 x-axis</td></tr>
+        <tr><td><code>avg_poverty_rate</code></td><td>NUMERIC</td><td>Measure — Sheet 4 color; tooltip SDoH context</td></tr>
+        <tr><td><code>avg_uninsured_rate</code></td><td>NUMERIC</td><td>Measure — tooltip; payer risk context</td></tr>
+        <tr><td><code>avg_no_vehicle_rate</code></td><td>NUMERIC</td><td>Measure — tooltip; access barrier context</td></tr>
+        <tr><td><code>total_claim_cost</code></td><td>NUMERIC</td><td>Measure — cost analysis; Avg Claim Cost calc numerator</td></tr>
+        <tr><td><code>avg_claim_cost</code></td><td>NUMERIC</td><td>Measure — pre-computed per-encounter cost; tooltip</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">Made with IBM Bob</div>
+
+</div>
+</body>
+</html>

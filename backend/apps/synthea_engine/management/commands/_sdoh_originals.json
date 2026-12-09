@@ -1,0 +1,24 @@
+{
+  "adult_weight_gain": [
+    1.0,
+    2.0
+  ],
+  "copd_blocks": [
+    {
+      "Emphysema": 0.008,
+      "Chronic_Bronchitis": 0.004,
+      "Potential_COPD_Smoker": 0.987
+    },
+    {
+      "Emphysema": 0.004,
+      "Chronic_Bronchitis": 0.004,
+      "Potential_COPD_Smoker": 0.992
+    },
+    {
+      "Emphysema": 0.0018,
+      "Chronic_Bronchitis": 0.0022,
+      "Potential_COPD_Smoker": 0.996
+    }
+  ],
+  "phq2_positive": 0.06
+}
